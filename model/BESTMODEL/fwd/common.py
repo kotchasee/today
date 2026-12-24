@@ -4,7 +4,8 @@ sys.dont_write_bytecode = True
 from pathlib import Path
 import pandas as pd
 FWD = Path(__file__).resolve().parent
-WORK = FWD.parent.parent
+HOME = FWD.parent                                                     # this BESTMODEL (code, build, out)
+WORK = next(p for p in FWD.parents if (p / "STABLE/code").is_dir())     # the other code folders, read only
 T3D = WORK / "ENGINE/build/t3copy/data"
 SEED = FWD / "_seed"
 

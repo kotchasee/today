@@ -1,5 +1,5 @@
 """python3 run.py YYYY-MM-DD [--data DIR] [--out DIR] [--m5 live|frozen] [--rehearsal]
-Rebuilds all books for a decision at the close of the given day from raw inputs only (no cached pickle).
+Rebuilds all books (BEST12, the main paper book, and the older 13-seat books) for a decision at the close of the given day from raw inputs only (no cached pickle).
 How: a throw-away copy of the frozen code and of the inputs (cut at that day) is made in OUT/root/, paths are pointed there,
 and the four date constants are replaced. Nothing outside fwd/ is written."""
 import sys, argparse, shutil, subprocess, os, json, time
@@ -27,7 +27,7 @@ iso = f'"{ASOF.date()}"'
 
 
 def copy(rel, subs=()):
-    s = (C.WORK / rel).read_text()
+    s = ((C.HOME.parent if rel.startswith("BESTMODEL/") else C.WORK) / rel).read_text()
     for old, new, n in [("/home/user/cre/work", str(ROOT), None), *subs]:
         got = s.count(old)
         assert n is None or got == n, f"{rel}: expected {n} x {old!r}, found {got}"
@@ -49,7 +49,7 @@ for f in ("best3_asof", "capture_lab", "capture_lab_data", "capture_lab_r2", "co
     copy(f"ENGINE/build/t3copy/{f}.py")
 for d in ("RACE/build", "RACE/out", "BEST/build", "BESTMODEL/build", "STABLE/build"):
     (ROOT / d).mkdir(parents=True, exist_ok=True)
-shutil.copy(C.WORK / "BESTMODEL/build/final.json", ROOT / "BESTMODEL/build/final.json")
+shutil.copy(C.HOME / "build/final.json", ROOT / "BESTMODEL/build/final.json")
 (ROOT / "STABLE/GO_EXAM.txt").write_text("copy for the month-end runner\n")
 
 # ---------- the inputs, everything after the decision day removed ----------
@@ -89,7 +89,10 @@ def step(label, *cmd, cwd=ROOT):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
+for f in ("seats12.json", "seat_weights12.csv"):          # never leave an earlier run's BEST12 files beside a failed run
+    (OUT / f).unlink(missing_ok=True)
 step("mu_votes", C.FWD / "mu.py", ROOT, ASOF.date(), A.m5, OUT)
 step("states", ROOT / "RACE/code/compare.py")
 step("books", C.FWD / "engine.py", ROOT, ASOF.date(), OUT, "REHEARSAL, NOT A DECISION" if A.rehearsal else "")
+step("books12", C.FWD / "engine12.py", ROOT, ASOF.date(), OUT, "REHEARSAL, NOT A DECISION" if A.rehearsal else "")   # BEST12, adds to the files of "books"
 print((OUT / "REPORT.txt").read_text())

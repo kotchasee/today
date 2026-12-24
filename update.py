@@ -54,7 +54,7 @@ def readme(J, now):
         if ch:
             p("| ตัว | ตอนนี้ | จะเป็น |\n|---|---:|---:|"); [p(f"| {c['asset']} | {pct(c['before'])} | {pct(c['after'])} |") for c in ch]; p("")
     if v:
-        p("## 13 ที่นั่ง ใครเข้า ใครออก\n"); p("เข้าเมื่อได้เสียง \"ใช่\" อย่างน้อย 2 จาก 3\n"); p("| ที่นั่ง | สถานะ | เสียง | จะพลิกเมื่อ |\n|---|---|---|---|")
+        p(f"## {len(v['seats'])} ที่นั่ง ใครเข้า ใครออก\n"); p("เข้าเมื่อได้เสียง \"ใช่\" อย่างน้อย 2 จาก 3\n"); p("| ที่นั่ง | สถานะ | เสียง | จะพลิกเมื่อ |\n|---|---|---|---|")
         for s in v["seats"]:
             state = "ออก" if not s["inside"] else "เข้าครึ่งเดียว" if s["half"] else "เข้า"; p(f"| {esc(s['name'])} | {('**' + state + '** ' + (pct(s['money']) if s['money'] > 0 else 'แต่ได้ 0% (คาดการณ์อันดับท้าย)')) if s['inside'] else state} | {'<br>'.join(('✓ ' if q['yes'] else '✗ ') + esc(q['name']) for q in s['votes'])} | {esc(s['flip'])} |")
         p("\n<details><summary>อะไรจะทำให้แต่ละเสียงเปลี่ยน</summary>\n"); [p(f"- **{esc(s['name'])}**\n" + "\n".join(f"  - {esc(q['name'])}: {esc(q['flip'])}" for q in s["votes"])) for s in v["seats"]]; p("\n</details>\n")
@@ -63,7 +63,9 @@ def readme(J, now):
     q = J["paper"]; p("## ผลบนกระดาษ\n")
     if len(q["dates"]) >= 2:
         p(f"ตั้งแต่ {day(q['start'])} ถึง {day(q['dates'][-1])} หักค่าธรรมเนียมแล้ว\n"); p(f"| | จาก {q['start_money']:,.0f} เป็น | ผลรวม | ลงหนักสุด |\n|---|---:|---:|---:|")
-        for k, n in (("BESTMODEL", "**โมเดล**"), ("FIX60", "แบบง่าย (หุ้น 60% คงที่)"), ("SP500", "S&P 500")):
+        for k, n in (("BEST12", "**โมเดล**"), ("HELD12", "ถือ 12 กลุ่มเฉยๆ"), ("BESTMODEL", "รุ่นเดิม 13 ที่นั่ง"), ("FIX60", "แบบง่าย (หุ้น 60% คงที่)"), ("SP500", "S&P 500")):
+            if not q.get(k):
+                continue
             top = q["start_money"]; low = 0
             for x in q[k]:
                 top = max(top, x); low = min(low, x / top - 1)

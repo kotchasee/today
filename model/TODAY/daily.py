@@ -1,5 +1,5 @@
 """python3 daily.py [--asof YYYY-MM-DD] [--skip-fetch]
-Daily updater of the page "วันนี้ทำอะไร" (BESTMODEL, paper only).
+Daily updater of the page "วันนี้ทำอะไร" (BEST12, the main paper book; the older 13-seat book is kept for the record).
 Last completed US session -> fwd/fetch.py + fwd/run.py into fwd/daily/ -> store the month-end decision once in official/ ->
 page/today.json -> one line. When something fails or is stale, today.json says so and keeps the last good view.
 No questions, no AI. Exit code 0: page/today.json written with a usable view (maybe marked stale); 1: nothing usable."""
@@ -136,9 +136,9 @@ def flip_text(raw, text):
     """the engine's distance text in plain Thai; unknown wording gives an empty string, never a guess"""
     out = []
     if raw == "Nanya revenue":
-        m = re.search(r"acceleration ([+-][\d.]+), needs >= ([+-][\d.]+)", text)
+        m = re.search(r"acceleration ([+-][\d.]+), needs (>=|>) ([+-][\d.]+)", text)
         if m:
-            out.append(f"อัตราเร่งยอดขายตอนนี้ {minus(m.group(1))} ต้องได้อย่างน้อย {minus(m.group(2))}")
+            out.append(f"อัตราเร่งยอดขายตอนนี้ {minus(m.group(1))} ต้อง{'ได้อย่างน้อย' if m.group(2) == '>=' else 'มากกว่า'} {minus(m.group(3))}")
         out.append("เปลี่ยนได้เมื่อมียอดขายรายเดือนใหม่ (ราววันที่ 10)")
     elif raw == "chip trend":
         parts = re.findall(r"\((yes|no), ([+-][\d.]+)%\)", text)
@@ -183,7 +183,7 @@ def flip_text(raw, text):
     return " · ".join(x for x in out if x)
 
 
-def seat_view(s):
+def seat_view(s, main=False):
     votes = [dict(name=vote_name(v["name"]), yes=v["yes"], flip=flip_text(v["name"], v["distance"])) for v in s["votes"]]
     k = sum(1 for v in votes if v["yes"])
     if not s["has_data"]:
@@ -199,7 +199,7 @@ def seat_view(s):
             note = f"ถือครึ่งเดียว เพราะเดือนล่าสุดลง (กลับเป็นเต็มถ้าราคาขึ้นราว {back:.1%})"
         elif s["money"] <= 1e-9:
             note = "ผ่าน แต่คาดการณ์อยู่อันดับท้ายสุด จึงได้เงิน 0"
-        elif s["m12"] > 0 and s["m1"] >= 0:
+        elif not main and s["m12"] > 0 and s["m1"] >= 0:                 # BEST12 never halves
             note = f"จะเหลือครึ่งเดียวถ้าราคาลงราว {s['m1'] / (1 + s['m1']):.1%}"
     return dict(id=s["seat"], name=SEAT_NAME.get(s["seat"], s["seat"]), members=s["members"], inside=bool(s["in"]), half=s["size"] == "half",
                 money=s["money"], votes=votes, flip=flip, note=note)
@@ -215,7 +215,7 @@ def exact_shares(w):
     return {k: v / 10000 for k, v in out.items()}
 
 
-def reasons(seats, holdings):
+def reasons(seats, holdings, main=False):
     S, B = seats["seats"], seats["book"]
     n_out = sum(1 for s in S if not s["in"])
     n_half = sum(1 for s in S if s["size"] == "half")
@@ -229,7 +229,7 @@ def reasons(seats, holdings):
                 why.append(f"{n_half} ที่นั่งถือครึ่งเดียว")
             if B["chips_cut"]:
                 why.append("หุ้นชิปเกินเพดาน 45% ส่วนเกินถูกพัก")
-            if n_zero and not n_half:
+            if n_zero and not n_half and not main:                       # BEST12: a zero seat's part goes to the other seats, not to parking
                 why.append(f"{n_zero} ที่นั่งผ่านแต่ได้เงิน 0")
         elif mine:
             s = mine[0]
@@ -249,19 +249,21 @@ def reasons(seats, holdings):
     return out
 
 
-def book_from(folder):
-    """holdings (BESTMODEL), reasons and seats of one run or one official folder"""
-    seats = json.loads((folder / "seats.json").read_text())
+def book_from(folder, old=False):
+    """holdings, reasons and seats of one run or one official folder: BEST12 (seats12.json) when it is there,
+    else, or with old=True, the 13-seat BESTMODEL (seats.json), so that older official folders stay readable"""
+    main = not old and (folder / "seats12.json").exists()
+    seats = json.loads((folder / ("seats12.json" if main else "seats.json")).read_text())
     h = pd.read_csv(folder / "holdings.csv")
-    h = h[h.book == "BESTMODEL"]
+    h = h[h.book == ("BEST12" if main else "BESTMODEL")]
     assert set(h.decision.astype(str)) == {seats["decision"]}, f"{folder}: holdings.csv and seats.json are of different days"
     w = dict(zip(h.asset, h.weight.astype(float)))
     assert abs(sum(w.values()) - 1) < .002, f"{folder}: shares add to {sum(w.values())}"
     w = exact_shares(w)
-    why = reasons(seats, w)
+    why = reasons(seats, w, main)
     order = sorted(w, key=lambda a: (a in PARK, -w[a], a))
-    return dict(decision=seats["decision"], holdings=[dict(asset=a, name=ASSET_NAME.get(a, a), share=w[a], why=why[a]) for a in order],
-                seats=[seat_view(s) for s in seats["seats"]], book=seats["book"])
+    return dict(decision=seats["decision"], main=main, holdings=[dict(asset=a, name=ASSET_NAME.get(a, a), share=w[a], why=why[a]) for a in order],
+                seats=[seat_view(s, main) for s in seats["seats"]], book=seats["book"])
 
 
 def changes(old, new):
@@ -313,10 +315,20 @@ def fix60(seats):
     return w
 
 
+def held12(seats):
+    """the 12 seats just held: equal parts, members in equal parts, 100% in shares"""
+    S = [s for s in seats["seats"] if s["members"] and s["seat"] != "TSLA"]
+    w = {}
+    for s in S:
+        for q in s["members"]:
+            w[q] = w.get(q, 0) + 1 / len(S) / len(s["members"])
+    return w
+
+
 def paper_record(official, data, asof):
     """daily value of 10,000 from the official decisions, trade at the close of the next session, after costs"""
     offs = official_list(official)
-    empty = dict(start_money=START_MONEY, start=str(trade_day(official, offs[0]) if offs else next_session(FIRST)), dates=[], BESTMODEL=[], FIX60=[], SP500=[], filled=[])
+    empty = dict(start_money=START_MONEY, start=str(trade_day(official, offs[0]) if offs else next_session(FIRST)), dates=[], BEST12=[], BESTMODEL=[], HELD12=[], FIX60=[], SP500=[], filled=[])
     if not offs or not data:
         return empty
     t0 = trade_day(official, offs[0])
@@ -324,11 +336,13 @@ def paper_record(official, data, asof):
     days = [d for d in spy.index if t0 <= d <= asof]
     if not days:
         return empty
-    books = {d: (book_from(official / str(d)), json.loads((official / str(d) / "seats.json").read_text())) for d in offs}
-    bm = {trade_day(official, d): {h["asset"]: h["share"] for h in books[d][0]["holdings"]} for d in offs}
-    # FIX60 is reset at the first close after EVERY month end, with the members of the latest official decision
-    fx = {max(t0, next_session(m)): fix60(books[max(d for d in offs if d <= m)][1]) for m in month_ends(offs[0], asof)}
-    plans = dict(BESTMODEL=bm, FIX60=fx, SP500={t0: {"SPY": 1.0}})
+    plan_of = lambda old: {trade_day(official, d): {h["asset"]: h["share"] for h in book_from(official / str(d), old)["holdings"]} for d in offs}
+    read = lambda d, f: json.loads((official / str(d) / f).read_text())
+    s13 = {d: read(d, "seats.json") for d in offs}                                   # FIX60 stays on the 13 seats
+    s12 = {d: read(d, "seats12.json") if (official / str(d) / "seats12.json").exists() else s13[d] for d in offs}
+    # FIX60 and the 12 just held are reset at the first close after EVERY month end, with the members of the latest official decision
+    monthly = lambda rule, seats: {max(t0, next_session(m)): rule(seats[max(d for d in offs if d <= m)]) for m in month_ends(offs[0], asof)}
+    plans = dict(BEST12=plan_of(False), BESTMODEL=plan_of(True), HELD12=monthly(held12, s12), FIX60=monthly(fix60, s13), SP500={t0: {"SPY": 1.0}})
     assets = sorted({a for p in plans.values() for w in p.values() for a in w})
     px, filled = {}, []
     for a in assets:
@@ -424,6 +438,9 @@ def store_official(run, official, asof, now=None, incomplete=()):
     tmp.mkdir(parents=True)
     for f in ("holdings.csv", "seats.json", "REPORT.txt"):
         shutil.copy(run / f, tmp / f)
+    for f in ("seats12.json", "seat_weights12.csv"):                   # BEST12; main() has already checked that they are there
+        if (run / f).exists():
+            shutil.copy(run / f, tmp / f)
     now = now or dt.datetime.now(UTC)
     t, late = trade_plan(asof, now)
     (tmp / "meta.json").write_text(json.dumps(dict(decision=str(asof), trade=str(t), late=late, written=now.strftime("%Y-%m-%dT%H:%M:%SZ"), inputs_old=list(incomplete)), indent=1))
@@ -553,7 +570,9 @@ def main(argv=None):
             raise RuntimeError("คำนวณโมเดลไม่สำเร็จ (ดู logs/run.log)")
         seats = json.loads((RUN / "seats.json").read_text())
         assert seats["decision"] == str(asof), "seats.json is not of the day asked"
-        bad = blocking_stale(seats["book"])
+        main12 = json.loads((RUN / "seats12.json").read_text())
+        assert main12["decision"] == str(asof) and (RUN / "seat_weights12.csv").exists(), "seats12.json is not of the day asked"
+        bad = {**blocking_stale(seats["book"]), **blocking_stale(main12["book"])}
         if bad:
             raise RuntimeError("ข้อมูลราคาไม่ครบถึงวันล่าสุด: " + ", ".join(f"{k} (ถึง {v})" for k, v in bad.items()))
         ok = True

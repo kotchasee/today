@@ -1,4 +1,17 @@
-# BESTMODEL (final), frozen rules, main paper portfolio from the 2027-01-04 trade day if the review passes
+# BEST12, frozen rules, main paper portfolio from the decision of 2026-12-31 (trade 2027-01-04)
+Decided 2026-12-24. The owner took TSLA out; the rest is what the recipe itself chose on data to 31 December 2025.
+1. 12 seats: MU, NVDA, AMD, AVGO, LRCX, STX, NFLX, metals (FCX AA), refiners (VLO MPC PSX), builders (DHI LEN PHM KBH NVR), cruises (CCL RCL NCLH), autos (F GM BWA APTV GT). A group's money is split equally over its members.
+2. A seat is in with at least 2 of 3 votes. Votes: own business data, company reports, price trend (NFLX: reports, trend, market). MU: Nanya's sales acceleration above 0; MU, SOX and SK hynix trends all up; the four-model score above 0. Drivers: crack spread (contrarian, averages), copper (averages), mortgage rate (contrarian, averages), oil and gasoline (contrarian, changes).
+3. A seat = 1/12. Among the seats in (at least 3) the growth forecast ranks them: money from 0x (weakest) to 2x (strongest), total unchanged. The forecast is refitted each January on finished 3-month windows.
+4. No halving in a correction, no size-up, no chip cap. The rest: GLD, XLP, XLU in equal parts.
+5. Vote shares and forecast are rounded to 9 decimals; ties go by the order of the seats above.
+6. Month-end close decides, next close trades. An official decision is written once and never changed.
+Logged beside it: the old BESTMODEL (rules below), the 12 just held in equal parts, FIX60, S&P 500.
+Label: "falls less: well supported; earns more: may be luck". Planning (judgement): 10-18% a year, falls of 35-45%.
+Code: BESTMODEL/fwd/engine12.py.
+
+---
+# The old BESTMODEL (13 seats), kept for the record beside BEST12
 1. Seats and votes as MAIN13/FORWARD.md (13 seats, whole groups, 2 of 3 votes, MU its own votes). A seat = 1/13.
 2. A seat that is in but in a correction (12-month return above 0, last month's below 0) gets half.
 3. Among the seats in (at least 3): the growth forecast ranks them; money from 0x (weakest) to 2x (strongest), total unchanged.

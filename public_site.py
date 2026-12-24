@@ -10,8 +10,9 @@ def write(root, J, rounds, score):
     """rounds None: this run had no prices, the last published log stays"""
     S = root / "site"; S.mkdir(exist_ok=True); f = S / "today.json"; P = copy.deepcopy(J); q = P["paper"]; k = SHOW / q["start_money"]
     q.pop("before", None); q["start_money"] = SHOW
-    for n in ("BESTMODEL", "FIX60", "SP500"):
-        q[n] = [round(v * k, 2) for v in q[n]]
+    for n in ("BEST12", "BESTMODEL", "HELD12", "FIX60", "SP500"):
+        if n in q:
+            q[n] = [round(v * k, 2) for v in q[n]]
     if rounds is None:
         P["log"] = json.loads(f.read_text()).get("log") if f.exists() else None
     else:

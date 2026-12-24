@@ -2,6 +2,7 @@ import sys, json, itertools, os; os.environ.setdefault("OMP_NUM_THREADS", "1"); 
 from concurrent.futures import ProcessPoolExecutor; from sklearn.linear_model import Ridge
 P, D, X, S, TK, T3 = B.P, B.D, B.X, B.S, B.TK, B.T3; H = B.HOLD["groups"]; cal = B.cal; CA = "/home/user/cre/work/BESTMODEL/build/"; RT = P.pct_change(fill_method=None)
 OPT = dict(money=["tilt", "tilt 0-2x"], panic=[0, 1], entry=["none", "half", "full"], exit=["none", "weak half", "weak out", "correction half"], cap=["none", "chips 45%", "seat 12%"], vol=[0, .25, .20], size=[1.0, 1.25, 1.5], fc=["now", "more"])
+FEAT = "feat2.pkl" if len(TK) == 13 else f"feat2_{len(TK)}.pkl"   # 12 seats (BEST12, TSLA taken out of B.TK before this import) keep their own table and forecast
 def vote_share():
     out = {}
     for t in TK:
@@ -24,9 +25,9 @@ def prepare():
     for d, q in Q.groupby("d"):
         for t, v in zip(q.seat, q.more):
             if d in F and t in F[d]: F[d][t]["g"] = v
-    AR = {t: np.nan_to_num(RT[H[t]].mean(axis=1).values) for t in TK}; pd.to_pickle(dict(F=F, AR=AR), CA + "feat2.pkl")
-if not os.path.exists(CA + "feat2.pkl"): prepare()
-_z = pd.read_pickle(CA + "feat2.pkl"); F, AR = _z["F"], _z["AR"]; IX = {d: cal.get_loc(d) for d in D}; LEG = {d: {t: [q for q in H[t] if X.alive(P, d, q)] for t in F[d]} for d in D}; FL = [x for x in cal[1:][np.diff(B.PAN.values) != 0] if x >= D[0]]; dec = np.array(D, dtype="datetime64[ns]")
+    AR = {t: np.nan_to_num(RT[H[t]].mean(axis=1).values) for t in TK}; pd.to_pickle(dict(F=F, AR=AR), CA + FEAT)
+if not os.path.exists(CA + FEAT): prepare()
+_z = pd.read_pickle(CA + FEAT); F, AR = _z["F"], _z["AR"]; IX = {d: cal.get_loc(d) for d in D}; LEG = {d: {t: [q for q in H[t] if X.alive(P, d, q)] for t in F[d]} for d in D}; FL = [x for x in cal[1:][np.diff(B.PAN.values) != 0] if x >= D[0]]; dec = np.array(D, dtype="datetime64[ns]")
 def book(c, seats=False):
     out, so = {}, {}
     for x in sorted(set(D) | (set(FL) if c["panic"] else set())):

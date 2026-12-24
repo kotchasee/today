@@ -4,7 +4,7 @@ import csv, json, datetime as dt
 import pandas as pd, daily as D
 
 LAST = None                                      # the rounds of this run, for the public page
-NAMES = (("BESTMODEL", "โมเดล"), ("FIX60", "แบบง่าย (หุ้น 60% คงที่)"), ("SP500", "S&P 500"))
+NAMES = (("BEST12", "โมเดล"), ("HELD12", "ถือ 12 กลุ่มเฉยๆ"), ("BESTMODEL", "รุ่นเดิม (13 ที่นั่ง)"), ("FIX60", "แบบง่าย (หุ้น 60% คงที่)"), ("SP500", "S&P 500"))
 
 
 def pct(x, sign=True):
@@ -27,7 +27,7 @@ def rounds(official, data, q):
         nxt = D.meta(official, offs[k + 1])["trade"] if k + 1 < len(offs) else None; closed = nxt in dates; e = nxt if closed else dates[-1]; r["state"], r["end"] = ("จบแล้ว" if closed else "กำลังนับ"), e
         for n, _ in NAMES:
             r["result"][n] = value(n, e, closed) / value(n, t, True) - 1
-        r["start_value"], r["end_value"] = value("BESTMODEL", t, True), value("BESTMODEL", e, closed); base = value("BESTMODEL", t, False); r["cost"] = r["start_value"] - base; a, b = dt.date.fromisoformat(t), dt.date.fromisoformat(e)
+        r["start_value"], r["end_value"] = value("BEST12", t, True), value("BEST12", e, closed); base = value("BEST12", t, False); r["cost"] = r["start_value"] - base; a, b = dt.date.fromisoformat(t), dt.date.fromisoformat(e)
         def grow(x, col="adj"):
             s = D.series(data, x, col); s = s[s.index <= b]; return s[s.index <= a].iloc[-1], s.iloc[-1]
         for c in r["assets"]:
@@ -40,12 +40,12 @@ def rounds(official, data, q):
 
 def score(R):
     done = [r for r in R if r["state"] == "จบแล้ว"]; b = [r for r in done if r["picked"] is not None and r["left"] is not None]
-    return dict(done=len(done), won=sum(r["result"]["BESTMODEL"] > r["result"]["FIX60"] for r in done), plus=sum(r["result"]["BESTMODEL"] > 0 for r in done), picks=len(b), right=sum(r["picked"] > r["left"] for r in b))
+    return dict(done=len(done), won=sum(r["result"]["BEST12"] > r["result"]["FIX60"] for r in done), plus=sum(r["result"]["BEST12"] > 0 for r in done), picks=len(b), right=sum(r["picked"] > r["left"] for r in b))
 
 
 def table(R):
-    L = ["| รอบ | ตัดสิน | สถานะ | โมเดล | แบบง่าย | S&P 500 |", "|---:|---|---|---:|---:|---:|"]
-    return L + [f"| {r['no']} | {D.thai_day(r['decision'])}{' (ออกช้า)' if r['late'] else ''} | {r['state']} | {pct(r['result'].get('BESTMODEL'))} | {pct(r['result'].get('FIX60'))} | {pct(r['result'].get('SP500'))} |" for r in reversed(R)]
+    L = ["| รอบ | ตัดสิน | สถานะ | โมเดล | ถือ 12 กลุ่มเฉยๆ | แบบง่าย | S&P 500 |", "|---:|---|---|---:|---:|---:|---:|"]
+    return L + [f"| {r['no']} | {D.thai_day(r['decision'])}{' (ออกช้า)' if r['late'] else ''} | {r['state']} | {pct(r['result'].get('BEST12'))} | {pct(r['result'].get('HELD12'))} | {pct(r['result'].get('FIX60'))} | {pct(r['result'].get('SP500'))} |" for r in reversed(R)]
 
 
 def log(R, q, esc):
@@ -68,7 +68,7 @@ def log(R, q, esc):
     for r in reversed(R):
         p(f"## รอบที่ {r['no']}: ตัดสิน {day(r['decision'])}\n"); p(f"ปรับพอร์ต {day(r['trade'])}{' (ออกช้ากว่าปกติ)' if r['late'] else ''} · **{r['state']}**" + (f" · นับถึง {day(r['end'])}" if r["end"] else "") + "\n")
         if r["end"]:
-            p(f"เงิน {r['start_value']:,.0f} → **{r['end_value']:,.0f}** ({pct(r['result']['BESTMODEL'])}) หลังหักค่าธรรมเนียม {r['cost']:,.0f} · แบบง่าย {pct(r['result']['FIX60'])} · S&P 500 {pct(r['result']['SP500'])}\n"); p("| ตัว | ทำอะไร | สัดส่วน | ราคาวันปรับ | ราคาล่าสุด | ผลของตัวนี้ | ได้/เสีย |\n|---|---|---:|---:|---:|---:|---:|")
+            p(f"เงิน {r['start_value']:,.0f} → **{r['end_value']:,.0f}** ({pct(r['result']['BEST12'])}) หลังหักค่าธรรมเนียม {r['cost']:,.0f} · ถือ 12 กลุ่มเฉยๆ {pct(r['result']['HELD12'])} · แบบง่าย {pct(r['result']['FIX60'])} · S&P 500 {pct(r['result']['SP500'])}\n"); p("| ตัว | ทำอะไร | สัดส่วน | ราคาวันปรับ | ราคาล่าสุด | ผลของตัวนี้ | ได้/เสีย |\n|---|---|---:|---:|---:|---:|---:|")
             for c in sorted(r["assets"], key=lambda c: (-c["share"], c["asset"])):
                 p(f"| **{c['asset']}** | {c['action']} | {pct(c['share'], False)} | {c['buy']:,.2f} | {c['last']:,.2f} | {pct(c['ret'])} | {money(c['gain']) if c['share'] else '–'} |")
             if any(not c["share"] for c in r["assets"]):
