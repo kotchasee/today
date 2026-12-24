@@ -5,7 +5,7 @@ on:
     - cron: "37 22 * * 1-5"   # 05:37
     - cron: "23 0 * * 1-6"    # 07:23, today's sentence
     - cron: "13 2 * * 1-6"    # 09:13
-    - cron: "11 11 * * 1-6"   # 18:11, before the US opens
+    - cron: "11 * * * 1-6"   # 18:11, before the US opens
   workflow_dispatch:
     inputs:
       asof:
