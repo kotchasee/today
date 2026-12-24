@@ -94,13 +94,16 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
 .vote .yn{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px;font-stretch:62.5%}.vote .yn.y{background:var(--ink);color:var(--bg)}
 .vote ul{margin:6px 0;padding-left:1.1em}.vote li{margin:0}
 .fall{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}.fall .t{font-size:30px;text-align:right;line-height:1.1}.fall .b{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr 58px;gap:4px 10px;align-items:center;font-size:14px}.fall .b i{height:12px;border-radius:0 4px 4px 0;background:var(--ink)}.fall .b i.c{background:var(--ctx)}.fall .b span:nth-child(3n){text-align:right;font-weight:700}
+#ladder{max-width:760px}.scale{margin-top:30px}.scale h3{margin-bottom:8px}.lab{position:relative;width:max-content;max-width:100%;white-space:nowrap;font-size:13.5px;line-height:30px}.lab .big{font-size:27px;margin-left:5px;vertical-align:-2px}.lab small{font-size:13.5px;margin-left:5px;color:var(--dim)}
+.track{position:relative;height:24px;margin:2px 9px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;border-inline:2px solid var(--ink)}.track i{position:absolute;top:50%;translate:-50% -50%}.mk{width:18px;height:18px;border-radius:50%;background:var(--ink)}.mk.now{background:var(--bg);border:3px solid var(--ink)}.band{height:8px;background:var(--ctx);translate:0 -50%!important}.goal{width:3px;height:28px;background:var(--go)}
+.under{position:relative}.under .aim{position:absolute;top:0;left:calc(50% + 7px);color:var(--go);font-weight:700}.axis{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
 @media(min-width:900px){#falls{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.flow{grid-template-columns:repeat(3,1fr);gap:30px 44px}.stage .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}.month{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}dialog{margin:auto;border-radius:18px}h1{font-size:clamp(72px,8.4vw,112px)}.tick{font-size:30px}}
 @media(max-width:520px){.mod{grid-template-columns:88px 1fr}.mod .txt{grid-column:1/-1;grid-row:2}.mod .st{grid-column:2}.hold{grid-template-columns:74px 1fr auto;gap:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav aria-label="ส่วนของหน้า"><div class="in"><a href="#today">วันนี้</a><a href="#hold">ถืออะไร</a><a href="#models">โมเดล</a><a href="#past">ย้อนหลัง</a><a href="#real">ผลหลังเริ่ม</a></div></nav>
+<nav aria-label="ส่วนของหน้า"><div class="in"><a href="#today">วันนี้</a><a href="#hold">ถืออะไร</a><a href="#models">โมเดล</a><a href="#past">ย้อนหลัง</a><a href="#goal">ปลายทาง</a><a href="#real">ผลหลังเริ่ม</a></div></nav>
 <div id="alerts"></div>
 <header class="stage" id="today"><div class="in">
  <div><p id="date"></p><h1 id="headline">กำลังโหลด…</h1><div id="lead"></div></div>
@@ -115,6 +118,7 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
 <section id="past"><div class="in"><h2>ย้อนดูพอร์ตทุกเดือน</h2><p id="pastnote"></p><div class="nums" id="pastnums"></div><p><b>ตัวเลขที่ควรใช้วางแผนคือ 10–18% ต่อปี และลงหนัก 35–45%</b> <span class="dim">(ประเมิน ไม่ใช่คำนวณ)</span></p><p class="dim small" id="pastread"></p>
  <div class="grid" id="grid"></div><div class="step"><button id="prev" aria-label="เดือนก่อนหน้า">‹</button><input type="range" id="scrub" min="0" step="1" aria-label="เลือกเดือน"><button id="nextm" aria-label="เดือนถัดไป">›</button></div>
  <div class="month" id="month" aria-live="polite"></div><h3 style="margin-top:44px">ตลาดตก โมเดลตกกี่เท่า</h3><p id="fallnote"></p><div id="fallrule"></div><div id="falls"></div><details style="margin-top:28px"><summary>ผลรายปี</summary><table id="years"></table></details></div></section>
+<section id="goal"><div class="in"><h2>ท้าชนกับตัวที่รู้อนาคต</h2><p>ถ้าให้ทุกคนรับการตกหนักสุดเท่ากัน โมเดลเก่งเท่าคนที่ทายอนาคตถูกกี่ครั้งใน 100</p><div id="ladder"></div></div></section>
 <section id="real"><div class="in"><h2>ผลหลังเริ่มใช้</h2><p class="dim">พอร์ตกระดาษที่เดินไปข้างหน้าจริง ไม่ได้คำนวณย้อนหลัง</p><div id="realbox"></div></div></section>
 <section><div class="in cols"><div><h3>สัญญาณตลาดตอนนี้</h3><p class="dim small">ดูประกอบเท่านั้น ยังไม่มีสัญญาณเตือนวิกฤตตัวไหนผ่านการทดสอบของเรา</p><div id="signs"></div></div>
  <div><h3>ข้อมูลสดแค่ไหน</h3><div id="fresh"></div></div>
@@ -192,8 +196,19 @@ function past(){
  cur=H.months.length-1;grid();pick(cur);falls();
 }
 const LIMIT=1.5;
+function goal(L){
+ if(!L){$("goal").hidden=document.querySelector('nav a[href="#goal"]').hidden=true;return}
+ const at=v=>`left:${v}%`,lab=(v,...k)=>h("div",{class:"lab",style:`left:${v}%;translate:-${v}%`},k),P=L.profit;
+ put("ladder",L.scales.map(q=>h("div",{class:"scale"},h("h3",null,q.name),lab(q.now,"โมเดลตอนนี้",h("span",{class:"big"},q.now),h("small",null,`(${q.lo}–${q.hi})`)),
+   h("div",{class:"track","aria-hidden":"true"},h("i",{class:"band",style:`${at(q.lo)};width:${q.hi-q.lo}%`}),q.goal&&h("i",{class:"goal",style:at(q.goal)}),h("i",{class:"mk lock",style:at(q.lock)}),h("i",{class:"mk now",style:at(q.now)})),
+   h("div",{class:"under"},lab(q.lock,"รุ่นล็อกปี 2015",h("span",{class:"big"},q.lock)),q.goal&&h("div",{class:"lab aim"},"เป้าแรก")))),
+  h("div",{class:"axis dim small"},h("span",null,"0"),h("span",null,"ทายถูกกี่ครั้งใน 100"),h("span",null,"100")),
+  h("p",{style:"margin-top:28px"},`นับแค่กำไร โมเดลตอนนี้ไม่ต่างจากสุ่มเลือก 6 กลุ่มทุกปี (${pc(P.cagr,0)} ต่อปีเท่ากัน) ที่ดีกว่าคือตกเบากว่า: `,h("b",null,`${sg(P.fall,0)} เทียบ ${sg(P.random_fall,0)}`)),
+  h("p",null,h("b",null,"ให้เชื่อรุ่นล็อกปี 2015 มากกว่า")," เพราะโมเดลตอนนี้ปรับกติกาจากช่วงปีเดียวกันนี้ และตัวเลขนี้ขึ้นกับการตกหนักครั้งเดียว"),
+  h("h3",{style:"margin-top:32px"},"ถ้ารู้อนาคต ได้ปีละเท่าไร"),h("table",null,h("thead",null,h("tr",null,["รู้อนาคตแบบ","รู้อนาคตหมด","ทายถูกครึ่งเดียว"].map(x=>h("th",null,x)))),h("tbody",null,L.table.map(r=>h("tr",null,h("td",null,r.name),h("td",null,pc(r.all,0)),h("td",null,pc(r.half,0)))))));
+}
 function falls(){
- const F=[...H.falls].reverse(),x=f=>f.m/f.s,done=F.filter(f=>f.whole),win=done.filter(f=>f.gain>0),mx=Math.max(...F.flatMap(f=>[-f.s,-f.m])),over=F.filter(f=>x(f)>LIMIT);
+ const F=[...H.falls].reverse(),x=f=>f.m/f.s,done=F.filter(f=>f.whole),win=done.filter(f=>f.gain>f.gs),mx=Math.max(...F.flatMap(f=>[-f.s,-f.m])),over=F.filter(f=>x(f)>LIMIT);
  $("fallnote").textContent=`เกณฑ์ของพอร์ตนี้คือ ตอน S&P 500 ตกเกิน 10% ต้องตกไม่เกิน ${LIMIT} เท่าของมัน และวันที่ S&P ฟื้นต้องได้มากกว่ามัน ตั้งแต่ปี 2016 ตลาดตกแบบนี้ ${F.length} ครั้ง โมเดลเกินเกณฑ์ ${over.length} ครั้ง และได้มากกว่าในวันที่ S&P ฟื้น ${win.length} จาก ${done.length} ครั้ง (คำนวณย้อนหลัง)`;
  const w=H.own[H.own.length-1];put("fallrule",h("p",null,h("b",null,over.some(f=>!f.whole)?"ตอนนี้อยู่ในช่วงเตือน: รอบล่าสุดเกินเกณฑ์ ":"ถ้าเกินเกณฑ์: "),"จะไม่รีบขายตามอารมณ์ แต่ถ้าวันที่ S&P ฟื้นแล้วโมเดลยังไม่ได้มากกว่า หรือเกินเกณฑ์อีกในรอบถัดไป จะเปลี่ยนไปใช้แบบง่าย (หุ้น 60% คงที่) เป็นตัวหลัก"),
   h("p",{class:"dim small"},`เกณฑ์นี้มองไม่เห็นตอนโมเดลตกเอง ตั้งแต่ปี 2016 โมเดลตกเกิน 15% ${H.own.length} ครั้ง ล่าสุด ${day(w.top)} ถึง ${day(w.low)} โมเดล ${sg(w.m)} ขณะที่ S&P 500 ${sg(w.s)}`));
@@ -244,8 +259,8 @@ function rest(){
  put("fresh",(J.freshness||[]).map(f=>h("div",{class:"row"},h("span",null,f.what),h("b",null,f.value))),(J.stale||[]).map(t=>h("p",{class:"small dim",style:"margin-top:10px"},t)),h("p",{class:"small dim"},"หน้านี้อัปเดตเมื่อ "+new Date(J.generated).toLocaleString("th-TH-u-ca-gregory",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"})+" น."));
 }
 const get=f=>fetch(f,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
-Promise.all(["today.json","history.json","models.json"].map(get)).then(([a,b,c])=>{
- J=a;V=J.official||J.view;H=b;M=c;today();if(J.view){hall();holds();models();past()}else for(const i of["hold","models","past"])$(i).hidden=document.querySelector(`nav a[href="#${i}"]`).hidden=true;real();rest();
+Promise.all([...["today.json","history.json","models.json"].map(get),get("ladder.json").catch(()=>null)]).then(([a,b,c,g])=>{
+ J=a;V=J.official||J.view;H=b;M=c;today();if(J.view){hall();holds();models();past()}else for(const i of["hold","models","past"])$(i).hidden=document.querySelector(`nav a[href="#${i}"]`).hidden=true;goal(g);real();rest();
  let w=innerWidth,t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{if(innerWidth!==w){w=innerWidth;if(J.view){grid();pick(cur)}charted.forEach(line)}},150)});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)today()});
  const links=[...document.querySelectorAll("nav a")],seen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)links.forEach(l=>l.hash==="#"+x.target.id?l.setAttribute("aria-current","true"):l.removeAttribute("aria-current"))}),{rootMargin:"-30% 0px -60% 0px"});links.forEach(l=>seen.observe(document.querySelector(l.hash)));
