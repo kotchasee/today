@@ -71,3 +71,10 @@ jobs:
           path: site
       - id: show
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: wait before the second try
+        if: steps.show.outcome == 'failure'
+        run: sleep 60
+      - name: second try
+        if: steps.show.outcome == 'failure'
+        uses: actions/deploy-pages@v5
