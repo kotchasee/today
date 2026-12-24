@@ -19,6 +19,10 @@ def write(root, J, rounds, score):
         P["log"] = dict(score=score, rounds=[dict({x: r[x] for x in KEEP}, assets=[{x: c[x] for x in ("asset", "action", "was", "share", "buy", "last", "ret")} for c in r["assets"]]) for r in rounds])
     html = (root / "model/TODAY/page/index.html").read_text().replace("10000", str(SHOW)).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
     fixed = {n: (root / "model/TODAY/page" / n).read_text() for n in ("models.json", "history.json", "ladder.json")}      # what each model listens to; the past portfolios
+    extra = root / "model/TODAY/page/stats.html"      # the statistics page: finished HTML, made by hand-started code, not by the daily run
+    if extra.exists():
+        fixed["stats.html"] = extra.read_text().replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')
+        assert "/home/" not in fixed["stats.html"] and "@" not in fixed["stats.html"].replace("@media", "").replace("wght@62.5", ""), "private text in stats.html"
     text = json.dumps(P, ensure_ascii=False, indent=1, allow_nan=False)
     for bad in ("@", "/home/"):
         assert bad not in text and (bad == "@" or bad not in html), f"{bad} must not be published"

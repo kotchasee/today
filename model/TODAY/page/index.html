@@ -104,7 +104,7 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
 </style>
 </head>
 <body>
-<nav aria-label="ส่วนของหน้า"><div class="in"><a href="#today">วันนี้</a><a href="#hold">ถืออะไร</a><a href="#models">โมเดล</a><a href="#past">ย้อนหลัง</a><a href="#goal">ปลายทาง</a><a href="#real">ผลหลังเริ่ม</a></div></nav>
+<nav aria-label="ส่วนของหน้า"><div class="in"><a href="#today">วันนี้</a><a href="#hold">ถืออะไร</a><a href="#models">โมเดล</a><a href="#past">ย้อนหลัง</a><a href="stats.html">สถิติ</a><a href="#goal">ปลายทาง</a><a href="#real">ผลหลังเริ่ม</a></div></nav>
 <div id="alerts"></div>
 <header class="stage" id="today"><div class="in">
  <div><p id="date"></p><h1 id="headline">กำลังโหลด…</h1><div id="lead"></div></div>
@@ -116,7 +116,7 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
  <div id="holds"></div><div id="preview"></div></div></section>
 <section id="models"><div class="in"><h2>โมเดลตัดสินใจยังไง</h2><p>หุ้นแต่ละกลุ่มมีที่นั่งและโมเดลของตัวเอง แต่ละโมเดลฟังข้อมูลธุรกิจ งบบริษัท และราคา แล้วทั้งพอร์ตเดินตาม <span id="nflow"></span> ขั้นนี้</p>
  <ol class="flow" id="flow"></ol><h3 id="modh">โมเดลแต่ละตัว</h3><p class="dim">แตะเพื่อดูว่าฟังอะไร ตอนนี้โหวตอะไร และย้อนหลังเป็นยังไง</p><div class="mods" id="mods"></div></div></section>
-<section id="past"><div class="in"><h2>ย้อนดูพอร์ตทุกเดือน</h2>
+<section id="past"><div class="in"><h2>ย้อนดูพอร์ตทุกเดือน</h2><p><a href="stats.html"><b>ดูสถิติทั้งหมด: เลือกถูกบ่อยแค่ไหน ใครทำเงิน</b></a></p>
  <h3>ปี 2026 ปีเดียวที่อยู่หลังวันล็อกกติกา</h3><p class="dim small" id="y26span"></p><div class="nums" id="y26"></div><p>เอา Tesla ออกหลังเห็นผลปี 2026 แล้ว ถ้ายังมี Tesla ได้ +39.4% และค่าตั้งอื่นที่ช่วงเทรนดีพอๆ กันได้ตั้งแต่ 40 ถึง 62% จึงอย่าหวังที่ <span id="y26hope"></span></p><p class="dim small">โปรแกรมที่ใช้จริงปัดเศษคะแนนก่อนจัดอันดับ เพื่อให้ได้คำตอบเดิมทุกครั้ง ถ้าคิดด้วยวิธีนั้นจะได้ +63.5% ลงหนักสุด −24.8% ภาพรายเดือนข้างล่างใช้วิธีนี้</p>
  <div id="blind"><h3>ถ้าไม่ได้เลือกหุ้นหลังรู้ผล</h3><p class="dim small">สุ่มรายชื่อ 50 ชุด ชุดละ 13 ตัว จากหุ้นที่อยู่ใน S&amp;P 500 ตอนธันวาคม 2004 แล้ววัดช่วงปี 2005 ถึง 2025 ด้วยโมเดลรุ่นก่อนหน้า ซึ่งใช้การโหวตแบบเดียวกันแต่ให้เงินทุกตัวเท่ากัน</p><div class="nums"><div><b>ใช้โมเดล</b><span class="big">10.8%</span><small>ต่อปี</small><small>เคยลงหนักสุด −28%</small></div><div><b>ถือหุ้นชุดเดียวกันเฉยๆ</b><span class="big">11.6%</span><small>ต่อปี</small><small>เคยลงหนักสุด −59%</small></div><div><b>S&amp;P 500</b><span class="big">10.6%</span><small>ต่อปี</small><small>เคยลงหนักสุด −55%</small></div></div><p><b>โมเดลเป็นเบรกที่ทำให้ตกน้อยลง ยังไม่มีหลักฐานว่าทำกำไรเพิ่ม</b></p></div>
  <h3 style="margin-top:44px">ปี 2016 ถึง 2025 เทรนใหม่ทุกสิ้นปี แล้วสอบปีถัดไป</h3><p id="pastnote"></p><div class="nums" id="pastnums"></div><p><b>ตัวเลขที่ควรใช้วางแผนคือ 10–18% ต่อปี และลงหนัก 35–45%</b> <span class="dim">(ประเมิน ไม่ใช่คำนวณ)</span></p><p class="dim small" id="pastread"></p>
@@ -276,7 +276,7 @@ Promise.all([...["today.json","history.json","models.json"].map(get),get("ladder
  J=a;V=J.official||J.view;H=b;M=c;for(const s of[...(V?V.seats:[]),...(J.view?J.view.seats:[])])M[s.id]??={short:s.id,idea:"",votes:s.votes.map(v=>({q:v.name,checks:[]}))};today();if(J.view){hall();holds();models();past()}else for(const i of["hold","models","past"])$(i).hidden=document.querySelector(`nav a[href="#${i}"]`).hidden=true;goal(g);real();rest();
  let w=innerWidth,t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{if(innerWidth!==w){w=innerWidth;if(J.view){grid();pick(cur)}charted.forEach(line)}},150)});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)today()});
- const links=[...document.querySelectorAll("nav a")],seen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)links.forEach(l=>l.hash==="#"+x.target.id?l.setAttribute("aria-current","true"):l.removeAttribute("aria-current"))}),{rootMargin:"-30% 0px -60% 0px"});links.forEach(l=>seen.observe(document.querySelector(l.hash)));
+ const links=[...document.querySelectorAll('nav a[href^="#"]')],seen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)links.forEach(l=>l.hash==="#"+x.target.id?l.setAttribute("aria-current","true"):l.removeAttribute("aria-current"))}),{rootMargin:"-30% 0px -60% 0px"});links.forEach(l=>seen.observe(document.querySelector(l.hash)));
  if(location.hash.length>1)document.querySelector(location.hash)?.scrollIntoView();
 }).catch(e=>{$("headline").textContent="โหลดข้อมูลไม่สำเร็จ";put("lead",h("p",null,"ลองเปิดหน้านี้ใหม่อีกครั้ง"));console.error(e)});
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
