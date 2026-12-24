@@ -1,0 +1,73 @@
+name: อัปเดตทุกวัน
+on:
+  schedule:                  # GitHub may start late or skip a time, so there are several; a run with nothing new takes a minute
+    - cron: "47 21 * * 1-5"   # 04:47 Thai time, after the US close
+    - cron: "37 22 * * 1-5"   # 05:37
+    - cron: "23 0 * * 1-6"    # 07:23, today's sentence
+    - cron: "13 2 * * 1-6"    # 09:13
+    - cron: "11 11 * * 1-6"   # 18:11, before the US opens
+  workflow_dispatch:
+    inputs:
+      asof:
+        description: "วันปิดตลาดสหรัฐที่ต้องการ (ปปปป-ดด-วว) เว้นว่างได้"
+        required: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main             # the newest state, also when this run waited for another one
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: model/TODAY/requirements.txt
+      - run: pip install -r model/TODAY/requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: model/BESTMODEL/fwd/daily/data
+          key: prices3-${{ github.run_id }}
+          restore-keys: prices3-
+      - name: update
+        env:
+          ASOF: ${{ inputs.asof }}
+        run: |
+          if [ -n "$ASOF" ]; then python3 update.py --asof "$ASOF"; else python3 update.py; fi
+      - name: logs
+        if: always()
+        run: tail -n 30 model/TODAY/logs/*.log || true
+      - name: save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md LOG.md record site model/TODAY/page model/TODAY/official
+          git diff --cached --quiet || { git commit -m "อัปเดต $(TZ=Asia/Bangkok date '+%F %H:%M')"; git pull -q --rebase; git push; }
+      - name: check
+        run: python3 update.py --check
+  site:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.show.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: show
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,981 @@
+ticker,cik,current,names,sec_name
+A,0001090872,True,Agilent Technologies,"AGILENT TECHNOLOGIES, INC."
+AAL,0000006201,False,American Airlines Group,American Airlines Group Inc.
+AAP,0001158449,False,Advance Auto Parts,ADVANCE AUTO PARTS INC
+AAPL,0000320193,True,Apple Inc.,Apple Inc.
+ABBV,0001551152,True,AbbVie,AbbVie Inc.
+ABI,,False,Applied Biosystems Group (Applera),
+ABK,,False,Ambac Financial Group,
+ABMD,,False,Abiomed,
+ABNB,0001559720,True,Airbnb,"Airbnb, Inc."
+ABS,,False,Albertsons,
+ABT,0000001800,True,Abbott Laboratories,ABBOTT LABORATORIES
+ACAS,,False,American Capital,
+ACE,,False,ACE Limited,
+ACGL,0000947484,True,Arch Capital Group,ARCH CAPITAL GROUP LTD.
+ACN,0001467373,True,Accenture,Accenture plc
+ACS,,False,Affiliated Computer Services,
+ACV,0001636289,False,Alberto-Culver,Virtus Diversified Income & Convertible Fund
+ADBE,0000796343,True,Adobe Systems,ADOBE INC.
+ADCT,0001771910,False,ADC Telecommunications,ADC Therapeutics SA
+ADI,0000006281,True,Analog Devices,ANALOG DEVICES INC
+ADM,0000007084,True,Archer Daniels Midland,Archer-Daniels-Midland Co
+ADP,0000008670,True,Automatic Data Processing,AUTOMATIC DATA PROCESSING INC
+ADS,,False,Alliance Data Systems,
+ADSK,0000769397,True,Autodesk,"Autodesk, Inc."
+ADT,0001703056,False,The ADT Corporation,ADT Inc.
+AEE,0001002910,True,Ameren,AMEREN CORP
+AEP,0000004904,True,American Electric Power,AMERICAN ELECTRIC POWER CO INC
+AES,,False,AES Corporation,
+AET,,False,Aetna,
+AFL,0000004977,True,AFLAC,AFLAC INC
+AGN,,False,Actavis; Allergan plc,
+AIG,0000005272,True,American International Group,"AMERICAN INTERNATIONAL GROUP, INC."
+AIV,0000922864,False,Apartment Investment and Management,APARTMENT INVESTMENT & MANAGEMENT CO
+AIZ,0001267238,True,Assurant,"ASSURANT, INC."
+AJG,0000354190,True,Arthur J. Gallagher & Co.,Arthur J. Gallagher & Co.
+AKAM,0001086222,True,Akamai Technologies,AKAMAI TECHNOLOGIES INC
+AKS,,False,AK Steel,
+ALB,0000915913,True,Albemarle,ALBEMARLE CORP
+ALGN,0001097149,True,Align Technology,ALIGN TECHNOLOGY INC
+ALK,0000766421,False,Alaska Air Group,"ALASKA AIR GROUP, INC."
+ALL,0000899051,True,Allstate,ALLSTATE CORP
+ALLE,0001579241,True,Allegion,Allegion plc
+ALTR,,False,Altera,
+ALXN,,False,Alexion Pharmaceuticals,
+AM,0001623925,False,American Greetings,Antero Midstream Corp
+AMAT,0000006951,True,Applied Materials,APPLIED MATERIALS INC /DE
+AMCC,,False,Applied Micro Circuits,
+AMCR,0001748790,True,Amcor,Amcor plc
+AMD,0000002488,True,Advanced Micro Devices,ADVANCED MICRO DEVICES INC
+AME,0001037868,True,Ametek,AMETEK INC/
+AMG,0001004434,False,Affiliated Managers Group,"AFFILIATED MANAGERS GROUP, INC."
+AMGN,0000318154,True,Amgen,AMGEN INC
+AMP,0000820027,True,Ameriprise Financial,AMERIPRISE FINANCIAL INC
+AMR,0001704715,False,AMR Corporation,"Alpha Metallurgical Resources, Inc."
+AMT,0001053507,True,American Tower,AMERICAN TOWER CORP /MA/
+AMTM,0002011286,False,Amentum,"Amentum Holdings, Inc."
+AMZN,0001018724,True,Amazon.com,AMAZON COM INC
+AN,0000350698,False,AutoNation,"AUTONATION, INC."
+ANDV,,False,Andeavor,
+ANDW,,False,Andrew Corporation,
+ANET,0001596532,True,Arista Networks,"Arista Networks, Inc."
+ANF,0001018840,False,Abercrombie & Fitch,ABERCROMBIE & FITCH CO /DE/
+ANR,,False,Alpha Natural Resources,
+ANSS,,False,ANSYS,
+AON,0000315293,True,Aon Corporation,Aon plc
+AOS,0000091142,True,A. O. Smith,SMITH A O CORP
+APA,0001841666,True,Apache,APA Corp
+APC,0002080921,False,Anadarko Petroleum,ARKO Petroleum Corp.
+APCC,,False,American Power Conversion,
+APD,0000002969,True,Air Products,"Air Products & Chemicals, Inc."
+APH,0000820313,True,Amphenol,AMPHENOL CORP /DE/
+APO,0001858681,True,Apollo Global Management,"Apollo Global Management, Inc."
+APOL,,False,Apollo Group,
+APP,0001751008,True,AppLovin,AppLovin Corp
+APTV,0001521332,True,Aptiv,Aptiv PLC
+ARE,0001035443,True,Alexandria Real Estate Equities,"ALEXANDRIA REAL ESTATE EQUITIES, INC."
+ARES,0001176948,True,Ares Management,Ares Management Corp
+ARG,,False,Airgas,
+ASH,0001674862,False,Ashland,ASHLAND INC.
+ASN,,False,Archstone-Smith Trust,
+ASO,0001817358,False,AmSouth Bancorporation,"Academy Sports & Outdoors, Inc."
+AT,,False,Alltel,
+ATH,,False,Anthem,
+ATI,0001018963,False,Allegheny Technologies,ATI INC
+ATO,0000731802,True,Atmos Energy,ATMOS ENERGY CORP
+ATVI,,False,Activision Blizzard,
+AV,,False,Avaya,
+AVB,,False,AvalonBay Communities,
+AVGO,0001730168,True,Avago Technologies,Broadcom Inc.
+AVP,,False,Avon Products,
+AVY,0000008818,True,Avery Dennison,Avery Dennison Corp
+AW,,False,Allied Waste Industries,
+AWE,,False,AT&T Wireless Services,
+AWK,0001410636,True,American Water Works,"American Water Works Company, Inc."
+AXON,0001069183,True,Axon Enterprise,"AXON ENTERPRISE, INC."
+AXP,0000004962,True,American Express,AMERICAN EXPRESS CO
+AYE,,False,Allegheny Energy,
+AYI,0001144215,False,Acuity Brands,ACUITY INC. (DE)
+AZO,0000866787,True,AutoZone,AUTOZONE INC
+BA,0000012927,True,Boeing,BOEING CO
+BAC,0000070858,True,Bank of America,BANK OF AMERICA CORP /DE/
+BALL,0000009389,True,Ball Corporation,BALL Corp
+BAX,0000010456,True,Baxter International,BAXTER INTERNATIONAL INC
+BBBY,,False,Bed Bath & Beyond,
+BBWI,0000701985,False,Bath & Body Works,"Bath & Body Works, Inc."
+BBY,0000764478,True,Best Buy,BEST BUY CO INC
+BC,0000014930,False,Brunswick Corporation,BRUNSWICK CORP
+BCR,,False,CR Bard,
+BDK,,False,The Black & Decker Corporation,
+BDX,0000010795,True,Becton Dickinson,BECTON DICKINSON & CO
+BE,0001664703,True,Bloom Energy,Bloom Energy Corp
+BEAM,0001745999,False,Beam Inc.,Beam Therapeutics Inc.
+BEN,0000038777,True,Franklin Resources,FRANKLIN TEMPLETON INC
+BF.B,0000014693,True,Brown–Forman,BROWN FORMAN CORP
+BG,0001996862,True,Bunge Global,Bunge Global SA
+BGEN,,False,Biogen,
+BHF,0001685040,False,Brighthouse Financial,"Brighthouse Financial, Inc."
+BIG,,False,Big Lots,
+BIIB,0000875045,True,Biogen Idec,BIOGEN INC.
+BIO,0000012208,False,Bio-Rad Laboratories,"BIO-RAD LABORATORIES, INC."
+BJS,,False,BJ Services,
+BKNG,0001075531,True,Booking Holdings,Booking Holdings Inc.
+BKR,0001701605,True,Baker Hughes a GE Company; Baker Hughes,Baker Hughes Co
+BLDR,0001316835,False,Builders FirstSource,"Builders FirstSource, Inc."
+BLK,0002012383,True,BlackRock,"BlackRock, Inc."
+BLS,,False,BellSouth,
+BMC,,False,BMC Software,
+BMET,,False,Biomet,
+BMS,,False,Bemis Company,
+BMY,0000014272,True,Bristol Myers Squibb,BRISTOL MYERS SQUIBB CO
+BNI,,False,Burlington Northern Santa Fe,
+BNY,0001390777,True,BNY,Bank of New York Mellon Corp
+BOL,,False,Bausch & Lomb,
+BR,0001383312,True,Burlington Resources,"BROADRIDGE FINANCIAL SOLUTIONS, INC."
+BRCM,,False,Broadcom,
+BRK.B,0001067983,True,Berkshire Hathaway,BERKSHIRE HATHAWAY INC
+BRL,,False,Barr Pharmaceuticals,
+BRO,0000079282,True,Brown & Brown,"BROWN & BROWN, INC."
+BSC,,False,Bear Stearns,
+BSX,0000885725,True,Boston Scientific,BOSTON SCIENTIFIC CORP
+BTU,0001064728,False,Peabody Energy,PEABODY ENERGY CORP
+BUD,0001668717,False,Anheuser-Busch,Anheuser-Busch InBev SA/NV
+BWA,0000908255,False,BorgWarner,BORGWARNER INC
+BX,0001393818,True,Blackstone,Blackstone Inc.
+BXLT,,False,Baxalta,
+BXP,0001037540,True,Boston Properties,"BXP, Inc."
+C,0000831001,True,Citigroup,CITIGROUP INC
+CA,,False,CA Technologies,
+CAG,0000023217,False,Conagra Brands,CONAGRA BRANDS INC.
+CAH,0000721371,True,Cardinal Health,CARDINAL HEALTH INC
+CAM,,False,Cameron International,
+CARR,0001783180,True,Carrier,CARRIER GLOBAL Corp
+CASY,0000726958,True,Casey's,CASEYS GENERAL STORES INC
+CAT,0000018230,True,Caterpillar Inc.,CATERPILLAR INC
+CB,0000896159,True,Chubb Limited,Chubb Ltd
+CBE,,False,Cooper Industries,
+CBH,,False,Commerce Bancorp,
+CBOE,0001374310,True,CBOE Holdings,"Cboe Global Markets, Inc."
+CBRE,0001138118,True,CB Richard Ellis Group; CBRE Group,"CBRE GROUP, INC."
+CBSS,,False,Compass Bancshares,
+CC,0001627223,False,Circuit City,Chemours Co
+CCE,,False,Coca-Cola Enterprises,
+CCI,0001051470,True,Crown Castle International,CROWN CASTLE INC.
+CCL,0000815097,True,Carnival,Carnival Corp Ltd.
+CCU,0000888746,False,Clear Channel Communications,UNITED BREWERIES CO INC
+CD,0001527762,False,Cendant,Chaince Digital Holdings Inc.
+CDNS,0000813672,True,Cadence Design Systems,CADENCE DESIGN SYSTEMS INC
+CDW,0001402057,True,CDW,CDW Corp
+CE,0001306830,False,Concord EFS,Celanese Corp
+CEG,0001868275,True,Constellation Energy Group,Constellation Energy Corp
+CELG,,False,Celgene,
+CEPH,,False,Cephalon,
+CERN,,False,Cerner,
+CF,0001324404,True,Charter One Financial,"CF Industries Holdings, Inc."
+CFC,,False,Countrywide Financial,
+CFG,0000759944,True,Citizens Financial Group,CITIZENS FINANCIAL GROUP INC/RI
+CFN,,False,CareFusion,
+CHD,0000313927,True,Church & Dwight,CHURCH & DWIGHT CO INC /DE/
+CHIR,,False,Chiron,
+CHK,,False,Chesapeake Energy,
+CHRW,0001043277,True,C.H. Robinson Worldwide,"C. H. ROBINSON WORLDWIDE, INC."
+CHTR,0001091667,True,Charter Communications,"CHARTER COMMUNICATIONS, INC. /MO/"
+CI,0001739940,True,Cigna,Cigna Group
+CIEN,0000936395,True,Ciena,CIENA CORP
+CIN,,False,Cinergy,
+CINF,0000020286,True,Cincinnati Financial,CINCINNATI FINANCIAL CORP
+CIT,,False,CIT Group,
+CL,0000021665,True,Colgate-Palmolive,COLGATE PALMOLIVE CO
+CLF,0000764065,False,Cliffs Natural Resources,CLEVELAND-CLIFFS INC.
+CLX,0000021076,True,Clorox,CLOROX CO /DE/
+CMA,,False,Comerica,
+CMCSA,0001166691,True,Comcast,COMCAST CORP
+CMCSK,,False,Comcast (Class A Special),
+CME,0001156375,True,Chicago Mercantile Exchange Holdings,CME GROUP INC.
+CMG,0001058090,True,Chipotle Mexican Grill,CHIPOTLE MEXICAN GRILL INC
+CMI,0000026172,True,Cummins,CUMMINS INC
+CMS,0000811156,True,CMS Energy,CMS ENERGY CORP
+CMVT,,False,Comverse Technology,
+CMX,,False,Caremark Rx,
+CNC,0001071739,True,Centene,CENTENE CORP
+CNP,0001130310,True,CenterPoint Energy,CENTERPOINT ENERGY INC
+CNX,0001070412,False,CONSOL Energy,CNX Resources Corp
+COF,0000927628,True,Capital One Financial,CAPITAL ONE FINANCIAL CORP
+COHR,0000820318,True,Coherent Corp.,COHERENT CORP.
+COIN,0001679788,True,Coinbase,"Coinbase Global, Inc."
+COL,,False,Rockwell Collins,
+COO,0000711404,True,The Cooper Companies,"COOPER COMPANIES, INC."
+COP,0001163165,True,ConocoPhillips,CONOCOPHILLIPS
+COR,0001140859,True,AmerisourceBergen; Cencora,"Cencora, Inc."
+COST,0000909832,True,Costco Companies,COSTCO WHOLESALE CORP /NEW
+COTY,0001024305,False,Coty,COTY INC.
+COV,,False,Covidien,
+CPAY,0001175454,True,Corpay,"CORPAY, INC."
+CPB,0000016732,False,Campbell's,CAMPBELL'S Co
+CPGX,,False,Columbia Pipeline Group,
+CPN,,False,Calpine,
+CPRI,0001530721,False,Capri Holdings,Capri Holdings Ltd
+CPRT,0000900075,True,Copart,COPART INC
+CPT,0000906345,True,Camden Property Trust,CAMDEN PROPERTY TRUST
+CPWR,0000827099,False,Compuware,Ocean Thermal Energy Corp
+CR,0001944013,False,Crane,Crane Co
+CRH,0000849395,True,CRH,CRH PUBLIC LTD CO
+CRL,0001100682,True,Charles River Laboratories,"CHARLES RIVER LABORATORIES INTERNATIONAL, INC."
+CRM,0001108524,True,Salesforce,"Salesforce, Inc."
+CRWD,0001535527,True,CrowdStrike,"CrowdStrike Holdings, Inc."
+CSC,,False,Computer Sciences,
+CSCO,0000858877,True,Cisco,"CISCO SYSTEMS, INC."
+CSGP,0001057352,True,CoStar Group,"COSTAR GROUP, INC."
+CSRA,,False,CSRA,
+CSX,0000277948,True,CSX Corporation,CSX CORP
+CTAS,0000723254,True,Cintas,CINTAS CORP
+CTB,,False,Cooper Tire & Rubber,
+CTLT,,False,Catalent,
+CTRA,,False,Cabot Oil & Gas; Coterra Energy,
+CTSH,0001058290,True,Cognizant Technology Solutions,COGNIZANT TECHNOLOGY SOLUTIONS CORP
+CTVA,0001755672,False,Corteva,"Corteva, Inc."
+CTX,,False,Centex,
+CTXS,,False,Citrix Systems,
+CVC,,False,Cablevision Systems,
+CVG,,False,Convergys,
+CVH,,False,Coventry Health Care,
+CVNA,0001690820,True,Carvana,CARVANA CO.
+CVS,0000064803,True,CVS Corporation,CVS HEALTH Corp
+CVX,0000093410,True,ChevronTexaco,CHEVRON CORP
+CXO,,False,Concho Resources,
+CZR,0001590895,False,Caesars Entertainment,"Caesars Entertainment, Inc."
+D,0000715957,True,Dominion Energy,"DOMINION ENERGY, INC"
+DAL,0000027904,True,Delta Air Lines,"DELTA AIR LINES, INC."
+DASH,0001792789,True,DoorDash,"DoorDash, Inc."
+DAY,,False,Ceridian; Dayforce,
+DCN,,False,Dana Corporation,
+DD,0001666700,True,DuPont,"DuPont de Nemours, Inc."
+DDOG,0001561550,True,Datadog,"Datadog, Inc."
+DDR,,False,Developers Diversified Realty,
+DDS,0000028917,False,Dillard's,"DILLARD'S, INC."
+DE,0000315189,True,Deere & Company,DEERE & CO
+DECK,0000910521,True,Deckers Brands,DECKERS OUTDOOR CORP
+DELL,0001571996,True,Dell Computer,Dell Technologies Inc.
+DF,,False,Dean Foods,
+DFS,,False,Discover Financial Services,
+DG,0000029534,True,Dollar General,DOLLAR GENERAL CORP
+DGX,0001022079,True,Quest Diagnostics,QUEST DIAGNOSTICS INC
+DHI,0000882184,True,D.R. Horton,HORTON D R INC /DE/
+DHR,0000313616,True,Danaher,DANAHER CORP /DE/
+DIS,0001744489,True,Walt Disney Company (The),Walt Disney Co
+DISCA,,False,Discovery Communications,
+DISCK,,False,Discovery Communications (Class C),
+DISH,,False,DISH Network,
+DJ,,False,Dow Jones & Company,
+DLR,0001297996,True,Digital Realty Trust,"DIGITAL REALTY TRUST, INC."
+DLTR,0000935703,True,Dollar Tree,"DOLLAR TREE, INC."
+DLX,0000027996,False,Deluxe,DELUXE CORP
+DNB,,False,Dun & Bradstreet,
+DNR,,False,Denbury Resources,
+DO,,False,Diamond Offshore Drilling,
+DOC,0000765880,True,Healthpeak Properties,"HEALTHPEAK PROPERTIES, INC."
+DOV,0000029905,True,Dover Corporation,DOVER Corp
+DOW,0001751788,True,Dow,DOW INC.
+DPH,,False,Delphi Automotive Systems,
+DPS,,False,Dr Pepper Snapple Group,
+DPZ,0001286681,True,Domino's Pizza,DOMINOS PIZZA INC
+DRE,,False,Duke Realty,
+DRI,0000940944,True,Darden Restaurants,DARDEN RESTAURANTS INC
+DTE,0000936340,True,DTE Energy,DTE ENERGY CO
+DTV,,False,The DIRECTV Group,
+DUK,0001326160,True,Duke Energy,Duke Energy CORP
+DV,,False,DeVry,
+DVA,0000927066,True,DaVita,DAVITA INC.
+DVN,0001090012,True,Devon Energy,DEVON ENERGY CORP/DE
+DXC,0001688568,False,DXC Technology,DXC Technology Co
+DXCM,0001093557,True,Dexcom,DEXCOM INC
+DYN,0001818794,False,Dynegy,"Dyne Therapeutics, Inc."
+EA,,False,Electronic Arts,
+EBAY,0001065088,True,eBay,EBAY INC
+EC,0001444406,False,Engelhard,ECOPETROL S.A.
+ECHO,0001415404,True,EchoStar,EchoStar CORP
+ECL,0000031462,True,Ecolab,ECOLAB INC.
+ED,0001047862,True,Consolidated Edison,CONSOLIDATED EDISON INC
+EDS,,False,Electronic Data Systems,
+EFX,0000033185,True,Equifax,EQUIFAX INC
+EG,0001095073,True,Everest Group,"EVEREST GROUP, LTD."
+EIX,0000827052,True,Edison International,EDISON INTERNATIONAL
+EK,,False,Eastman Kodak,
+EL,0001001250,True,The Estee Lauder Companies,ESTEE LAUDER COMPANIES INC
+ELV,0001156039,True,Anthem; Elevance Health,"Elevance Health, Inc."
+EMC,,False,EMC Corporation,
+EME,0000105634,True,Emcor,"EMCOR Group, Inc."
+EMN,0000915389,False,Eastman Chemical Co.,EASTMAN CHEMICAL CO
+EMR,0000032604,True,Emerson Electric,EMERSON ELECTRIC CO
+ENDP,,False,Endo International,
+ENPH,0001463101,False,Enphase Energy,"Enphase Energy, Inc."
+EOG,0000821189,True,EOG Resources,EOG RESOURCES INC
+EOP,,False,Equity Office Properties,
+EP,0000887396,False,El Paso Corporation,EMPIRE PETROLEUM CORP
+EPAM,0001352010,False,EPAM Systems,"EPAM Systems, Inc."
+EQ,0001746466,False,Embarq,"Equillium, Inc."
+EQIX,0001101239,True,Equinix,EQUINIX INC
+EQT,0000033213,True,EQT Corporation,EQT Corp
+ERIE,0000922621,True,Erie Indemnity,ERIE INDEMNITY CO
+ES,0000072741,True,Eversource Energy,EVERSOURCE ENERGY
+ESRX,,False,Express Scripts,
+ESS,0000920522,True,Essex Property Trust,"ESSEX PROPERTY TRUST, INC."
+ESV,,False,ENSCO International,
+ETFC,,False,E*TRADE Financial,
+ETN,0001551182,True,Eaton Corporation,Eaton Corp plc
+ETR,0000065984,True,Entergy,ENTERGY CORP /DE/
+ETSY,0001370637,False,Etsy,ETSY INC
+EVHC,,False,Envision Healthcare,
+EVRG,0001711269,True,Evergy,"Evergy, Inc."
+EW,0001099800,True,Edwards Lifesciences,Edwards Lifesciences Corp
+EXC,0001109357,True,Exelon,EXELON CORP
+EXE,0000895126,True,Expand Energy,EXPAND ENERGY Corp
+EXPD,0000746515,True,Expeditors International,EXPEDITORS INTERNATIONAL OF WASHINGTON INC
+EXPE,0001324424,True,Expedia,"Expedia Group, Inc."
+EXR,0001289490,True,Extra Space Storage,Extra Space Storage Inc.
+F,0000037996,True,Ford Motor Company,FORD MOTOR CO
+FANG,0001539838,True,Diamondback Energy,"Diamondback Energy, Inc."
+FAST,0000815556,True,Fastenal,FASTENAL CO
+FBF,,False,FleetBoston Financial,
+FBIN,0001519751,False,Fortune Brands Home & Security; Fortune Brands Innovations,"Fortune Brands Innovations, Inc."
+FCPT,0001650132,False,Four Corners Property Trust,"Four Corners Property Trust, Inc."
+FCX,0000831259,True,Freeport-McMoRan,FREEPORT-MCMORAN INC
+FDC,,False,First Data,
+FDO,,False,Family Dollar Stores,
+FDS,0001013237,True,FactSet,FACTSET RESEARCH SYSTEMS INC
+FDX,0001048911,True,FedEx,FEDEX CORP
+FDXF,0002082247,True,FedEx Freight,"FedEx Freight Holding Company, Inc."
+FE,0001031296,True,FirstEnergy,FIRSTENERGY CORP
+FERG,0002011641,True,Ferguson Enterprises,Ferguson Enterprises Inc. /DE/
+FFIV,0001048695,True,F5 Networks,"F5, INC."
+FHN,0000036966,False,First Horizon National,FIRST HORIZON CORP
+FICO,0000814547,True,Fair Isaac,FAIR ISAAC CORP
+FII,,False,Federated Investors,
+FIS,0001136893,True,Fidelity National Information Services,"Fidelity National Information Services, Inc."
+FISV,0000798354,True,Fiserv,FISERV INC
+FITB,0000035527,True,Fifth Third Bancorp,FIFTH THIRD BANCORP
+FIX,0001035983,True,Comfort Systems USA,COMFORT SYSTEMS USA INC
+FL,,False,Foot Locker,
+FLEX,0000866374,True,Flex Ltd.,FLEX LTD.
+FLIR,,False,FLIR Systems,
+FLR,0001124198,False,Fluor,FLUOR CORP
+FLS,0000030625,False,Flowserve,FLOWSERVE CORP
+FMC,0000037785,False,FMC Corporation,FMC CORP
+FNM,,False,Fannie Mae,
+FOSL,0000883569,False,Fossil,"Fossil Group, Inc."
+FOX,0001754301,True,Twenty-First Century Fox (Class B),Fox Corp
+FOXA,0001754301,True,Twenty-First Century Fox,Fox Corp
+FRC,,False,First Republic Bank,
+FRE,,False,Freddie Mac,
+FRT,0000034903,True,Federal Realty Investment Trust,FEDERAL REALTY INVESTMENT TRUST
+FRX,,False,Forest Laboratories,
+FSH,,False,Fisher Scientific International,
+FSL,,False,Freescale Semiconductor,
+FSLR,0001274494,True,First Solar,"FIRST SOLAR, INC."
+FTI,0001681459,False,FMC Technologies,TechnipFMC plc
+FTNT,0001262039,True,Fortinet,"Fortinet, Inc."
+FTR,,False,Citizens Communications; Frontier Communications,
+FTV,0001659166,True,Fortive,Fortive Corp
+G,0001398659,False,The Gillette Company,Genpact LTD
+GAS,,False,AGL Resources,
+GD,0000040533,True,General Dynamics,GENERAL DYNAMICS CORP
+GDDY,0001609711,True,GoDaddy,GoDaddy Inc.
+GDT,,False,Guidant,
+GDW,,False,Golden West Financial,
+GE,0000040545,True,GE Aerospace,GENERAL ELECTRIC CO
+GEHC,0001932393,True,GE HealthCare,GE HealthCare Technologies Inc.
+GEN,0000849399,True,Gen Digital,Gen Digital Inc.
+GENZ,,False,Genzyme,
+GEV,0001996810,True,GE Vernova,GE Vernova Inc.
+GGP,,False,General Growth Properties,
+GHC,0000104889,False,Graham Holdings,Graham Holdings Co
+GILD,0000882095,True,Gilead Sciences,"GILEAD SCIENCES, INC."
+GIS,0000040704,True,General Mills,GENERAL MILLS INC
+GL,0000320335,True,Globe Life,GLOBE LIFE INC.
+GLK,,False,Great Lakes Chemical,
+GLW,0000024741,True,Corning Inc.,CORNING INC /NY
+GM,0001467858,True,General Motors,General Motors Co
+GMCR,,False,Keurig Green Mountain,
+GME,0001326380,False,GameStop,GameStop Corp.
+GNRC,0001474735,True,Generac Holdings,GENERAC HOLDINGS INC.
+GNW,0001276520,False,Genworth Financial,GENWORTH FINANCIAL INC
+GOOG,0001652044,True,Google,Alphabet Inc.
+GOOGL,0001652044,True,Google (Class A),Alphabet Inc.
+GP,0001584547,False,Georgia-Pacific,GREENPOWER MOTOR Co INC.
+GPC,0000040987,True,Genuine Parts Company,GENUINE PARTS CO
+GPN,0001123360,True,Global Payments,GLOBAL PAYMENTS INC
+GPS,,False,Gap,
+GR,,False,Goodrich,
+GRMN,0001121788,True,Garmin,GARMIN LTD
+GS,0000886982,True,Goldman Sachs Group,GOLDMAN SACHS GROUP INC
+GT,0000042582,False,The Goodyear Tire & Rubber Company,GOODYEAR TIRE & RUBBER CO /OH/
+GTW,,False,Gateway 2000,
+GWW,0000277135,True,W. W. Grainger,"W.W. GRAINGER, INC."
+H,0001468174,False,Realogy,Hyatt Hotels Corp
+HAL,0000045012,True,Halliburton,HALLIBURTON CO
+HAR,,False,Harman International Industries,
+HAS,0000046080,True,Hasbro,"HASBRO, INC."
+HBAN,0000049196,True,Huntington Bancshares,HUNTINGTON BANCSHARES INC /MD/
+HBI,,False,Hanesbrands,
+HCA,0000860730,True,HCA - The Healthcare Company,"HCA Healthcare, Inc."
+HCBK,,False,Hudson City Bancorp,
+HCR,,False,HCR Manor Care,
+HD,0000354950,True,Home Depot (The),"HOME DEPOT, INC."
+HES,,False,Amerada Hess; Hess Corporation,
+HET,,False,Harrah's Entertainment,
+HFC,,False,HollyFrontier,
+HI,,False,Household International,
+HIG,0000874766,True,Hartford (The),"HARTFORD INSURANCE GROUP, INC."
+HII,0001501585,True,Huntington Ingalls Industries,"HUNTINGTON INGALLS INDUSTRIES, INC."
+HLT,0001585689,True,Hilton Hotels,Hilton Worldwide Holdings Inc.
+HMA,,False,Health Management Associates,
+HNZ,,False,H. J. Heinz,
+HOG,0000793952,False,Harley-Davidson,"HARLEY-DAVIDSON, INC."
+HOLX,,False,Hologic,
+HON,0000773840,True,Honeywell Technologies,HONEYWELL INTERNATIONAL INC
+HONA,0002089271,True,Honeywell Aerospace,Honeywell Aerospace Inc.
+HOOD,0001783879,True,Robinhood Markets,"Robinhood Markets, Inc."
+HOT,,False,Starwood Hotels & Resorts,
+HP,0000046765,False,Helmerich & Payne,"Helmerich & Payne, Inc."
+HPC,,False,Hercules,
+HPE,0001645590,True,Hewlett Packard Enterprise,Hewlett Packard Enterprise Co
+HPQ,0000047217,True,Hewlett-Packard,HP INC
+HRB,0000012659,False,H&R Block,H&R BLOCK INC
+HRC,,False,HealthSouth,
+HRL,0000048465,True,Hormel Foods,HORMEL FOODS CORP /DE/
+HSIC,0001000228,True,Henry Schein,HENRY SCHEIN INC
+HSP,,False,Hospira,
+HST,0001070750,True,Host Hotels & Resorts,"HOST HOTELS & RESORTS, INC."
+HSY,0000047111,True,Hershey Company (The),HERSHEY CO
+HUBB,0000048898,True,Hubbell,HUBBELL INC
+HUM,0000049071,True,Humana,HUMANA INC
+HWM,0000004281,True,Alcoa Inc.; Arconic; Howmet Aerospace,Howmet Aerospace Inc.
+IACI,,False,IAC/InterActiveCorp,
+IBKR,0001381197,True,Interactive Brokers,"Interactive Brokers Group, Inc."
+IBM,0000051143,True,IBM,INTERNATIONAL BUSINESS MACHINES CORP
+ICE,0001571949,True,IntercontinentalExchange,"Intercontinental Exchange, Inc."
+IDXX,0000874716,True,IDEXX Laboratories,IDEXX LABORATORIES INC /DE
+IEX,0000832101,True,IDEX Corporation,IDEX CORP /DE/
+IFF,0000051253,True,International Flavors & Fragrances,INTERNATIONAL FLAVORS & FRAGRANCES INC
+IGT,,False,International Game Technology,
+ILMN,0001110803,True,Illumina,"ILLUMINA, INC."
+INCY,0000879169,True,Incyte,INCYTE CORP
+INFO,,False,IHS Markit,
+INTC,0000050863,True,Intel,INTEL CORP
+INTU,0000896878,True,Intuit,INTUIT INC.
+INVH,0001687229,True,Invitation Homes,Invitation Homes Inc.
+IP,0000051434,True,International Paper,INTERNATIONAL PAPER CO /NEW/
+IPG,,False,Interpublic Group,
+IPGP,0001111928,False,IPG Photonics,IPG PHOTONICS CORP
+IQV,0001478242,True,IQVIA Holdings,IQVIA HOLDINGS INC.
+IR,0001699150,True,Ingersoll-Rand,Ingersoll Rand Inc.
+IRM,0001020569,True,Iron Mountain,IRON MOUNTAIN INC
+ISRG,0001035267,True,Intuitive Surgical,INTUITIVE SURGICAL INC
+IT,0000749251,True,Gartner,GARTNER INC
+ITT,0000216228,False,ITT Industries,ITT INC.
+ITW,0000049826,True,Illinois Tool Works,ILLINOIS TOOL WORKS INC
+IVZ,0000914208,True,Invesco,Invesco Ltd.
+J,0000052988,True,Jacobs Engineering Group,JACOBS SOLUTIONS INC.
+JAVA,,False,Sun Microsystems,
+JBHT,0000728535,True,J.B. Hunt Transport Services,HUNT J B TRANSPORT SERVICES INC
+JBL,0000898293,True,Jabil Circuit,JABIL INC
+JCI,0000833444,True,Johnson Controls,Johnson Controls International plc
+JCP,,False,J. C. Penney,
+JDSU,,False,JDS Uniphase,
+JEF,0000096223,False,Jefferies Financial Group,Jefferies Financial Group Inc.
+JHF,,False,John Hancock Financial Services,
+JKHY,0000779152,True,Jack Henry & Associates,JACK HENRY & ASSOCIATES INC
+JNJ,0000200406,True,Johnson & Johnson,JOHNSON & JOHNSON
+JNPR,,False,Juniper Networks,
+JNS,,False,Janus Capital Group,
+JNY,,False,Jones Apparel Group,
+JOY,,False,Joy Global,
+JP,,False,Jefferson-Pilot,
+JPM,0000019617,True,JPMorgan Chase,JPMORGAN CHASE & CO
+JWN,,False,Nordstrom,
+K,,False,Kellanova,
+KBH,0000795266,False,KB Home,KB HOME
+KDP,0001418135,True,Keurig Dr Pepper,Keurig Dr Pepper Inc.
+KEY,0000091576,True,KeyCorp,KEYCORP /NEW/
+KEYS,0001601046,True,Keysight,"Keysight Technologies, Inc."
+KG,0002055116,False,King Pharmaceuticals,Kestrel Group Ltd
+KHC,0001637459,True,Kraft Heinz,Kraft Heinz Co
+KIM,0000879101,True,Kimco Realty,KIMCO REALTY CORP
+KKR,0001404912,True,KKR,KKR & Co. Inc.
+KLAC,0000319201,True,KLA-Tencor,KLA CORP
+KMB,0000055785,True,Kimberly-Clark,KIMBERLY CLARK CORP
+KMG,,False,Kerr-McGee,
+KMI,0001506307,True,Kinder Morgan,"KINDER MORGAN, INC."
+KMX,0001170010,False,CarMax,CARMAX INC
+KO,0000021344,True,Coca-Cola Company (The),COCA COLA CO
+KR,0000056873,True,Kroger,KROGER CO
+KRB,,False,MBNA,
+KRFT,,False,Kraft Foods Group,
+KRI,,False,Knight Ridder,
+KSE,,False,KeySpan,
+KSS,0000885639,False,Kohl's,KOHLS Corp
+KSU,,False,Kansas City Southern,
+KVUE,,False,Kenvue,
+L,0000060086,True,Loews Corporation,LOEWS CORP
+LDOS,0001336920,True,Leidos,"Leidos Holdings, Inc."
+LEG,,False,Leggett & Platt,
+LEH,,False,Lehman Brothers,
+LEN,0000920760,True,Lennar,LENNAR CORP /NEW/
+LH,0000920148,True,Laboratory Corp. of America,LABCORP HOLDINGS INC.
+LHX,0000202058,True,Harris Corporation; L3Harris Technologies,"L3HARRIS TECHNOLOGIES, INC. /DE/"
+LIFE,0001788451,False,Life Technologies,Ethos Technologies Inc.
+LII,0001069202,True,Lennox International,LENNOX INTERNATIONAL INC
+LIN,0001707925,True,Linde plc,LINDE PLC
+LITE,0001633978,True,Lumentum,Lumentum Holdings Inc.
+LIZ,,False,Liz Claiborne,
+LKQ,0001065696,False,LKQ Corporation,LKQ CORP
+LLL,,False,L-3 Communications,
+LLTC,,False,Linear Technology,
+LLY,0000059478,True,Lilly (Eli),ELI LILLY & Co
+LM,,False,Legg Mason,
+LMT,0000936468,True,Lockheed Martin,LOCKHEED MARTIN CORP
+LNC,0000059558,False,Lincoln National Corporation,LINCOLN NATIONAL CORP
+LNT,0000352541,True,Alliant Energy,ALLIANT ENERGY CORP
+LO,,False,Lorillard,
+LOW,0000060667,True,Lowe's,LOWES COMPANIES INC
+LPX,0000060519,False,Louisiana-Pacific,LOUISIANA-PACIFIC CORP
+LRCX,0000707549,True,Lam Research,LAM RESEARCH CORP
+LSI,,False,LSI Corporation,
+LU,0001816007,False,Lucent Technologies,Lufax Holding Ltd
+LULU,0001397187,True,Lululemon Athletica,lululemon athletica inc.
+LUMN,0000018926,False,CenturyTel; Lumen Technologies,"Lumen Technologies, Inc."
+LUV,0000092380,True,Southwest Airlines,SOUTHWEST AIRLINES CO
+LVLT,,False,Level 3 Communications,
+LVS,0001300514,True,Las Vegas Sands,LAS VEGAS SANDS CORP
+LW,0001679273,False,Lamb Weston,"Lamb Weston Holdings, Inc."
+LXK,,False,Lexmark International,
+LYB,0001489393,True,LyondellBasell Industries,LyondellBasell Industries N.V.
+LYV,0001335258,True,Live Nation Entertainment,"Live Nation Entertainment, Inc."
+M,0000794367,False,Federated Department Stores; Macy's,"Macy's, Inc."
+MA,0001141391,True,Mastercard,Mastercard Inc
+MAA,0000912595,True,Mid-America Apartment Communities,MID AMERICA APARTMENT COMMUNITIES INC.
+MAC,0000912242,False,Macerich,MACERICH CO
+MAR,0001048286,True,Marriott International,MARRIOTT INTERNATIONAL INC /MD/
+MAS,0000062996,True,Masco,MASCO CORP /DE/
+MAT,0000063276,False,Mattel,MATTEL INC /DE/
+MAY,,False,The May Department Stores Company,
+MBC,0001941365,False,MasterBrand,"MasterBrand, Inc."
+MBI,0000814585,False,MBIA,MBIA INC
+MCD,0000063908,True,McDonald's,MCDONALDS CORP
+MCHP,0000827054,True,Microchip Technology,MICROCHIP TECHNOLOGY INC
+MCK,0000927653,True,McKesson HBOC,MCKESSON CORP
+MCO,0001059556,True,Moody's,MOODYS CORP /DE/
+MDLZ,0001103982,True,Kraft Foods; Mondelez International,"Mondelez International, Inc."
+MDP,,False,Meredith Corporation,
+MDR,,False,McDermott International,
+MDT,0001613103,True,Medtronic,Medtronic plc
+MEDI,,False,MedImmune,
+MEE,,False,Massey Energy,
+MEL,,False,Mellon Financial,
+MER,,False,Merrill Lynch,
+MERQ,,False,Mercury Interactive,
+MET,0001099219,True,MetLife,METLIFE INC
+META,0001326801,True,Facebook; Meta Platforms,"Meta Platforms, Inc."
+MFE,,False,McAfee,
+MGM,0000789570,True,MGM Resorts International,MGM Resorts International
+MHK,0000851968,False,Mohawk Industries,MOHAWK INDUSTRIES INC
+MHS,,False,Medco Health Solutions,
+MI,0001958713,False,Marshall & Ilsley,NFT Ltd
+MIL,,False,Millipore,
+MIR,0001809987,False,Mirant,"Mirion Technologies, Inc."
+MJN,,False,Mead Johnson Nutrition,
+MKC,0000063754,True,McCormick & Company,MCCORMICK & CO INC
+MKTX,0001278021,False,MarketAxess,MARKETAXESS HOLDINGS INC
+MLM,0000916076,True,Martin Marietta Materials,MARTIN MARIETTA MATERIALS INC
+MMI,0001578732,False,Motorola Mobility,"Marcus & Millichap, Inc."
+MMM,0000066740,True,3M,3M CO
+MNK,,False,Mallinckrodt,
+MNST,0000865752,True,Monster Beverage,Monster Beverage Corp
+MO,0000764180,True,Altria,"ALTRIA GROUP, INC."
+MOH,0001179929,False,Molina Healthcare,"MOLINA HEALTHCARE, INC."
+MOLX,,False,Molex,
+MON,,False,Monsanto,
+MOS,0001285785,True,The Mosaic Company,MOSAIC CO
+MPC,0001510295,True,Marathon Petroleum,Marathon Petroleum Corp
+MPWR,0001280452,True,Monolithic Power Systems,"MONOLITHIC POWER SYSTEMS, INC."
+MRK,0000310158,True,Merck & Co.,"Merck & Co., Inc."
+MRNA,0001682852,True,Moderna,"Moderna, Inc."
+MRO,,False,Marathon Oil,
+MRSH,0000062709,True,Marsh McLennan,"MARSH & MCLENNAN COMPANIES, INC."
+MRVL,0001835632,True,Marvell Technology,"Marvell Technology, Inc."
+MS,0000895421,True,Morgan Stanley,MORGAN STANLEY
+MSCI,0001408198,True,MSCI,MSCI Inc.
+MSFT,0000789019,True,Microsoft,MICROSOFT CORP
+MSI,0000068505,True,Motorola; Motorola Solutions,"Motorola Solutions, Inc."
+MTB,0000036270,True,M&T Bank,M&T BANK CORP
+MTCH,0000891103,False,Match Group,"Match Group, Inc."
+MTD,0001037646,True,Mettler-Toledo International,METTLER TOLEDO INTERNATIONAL INC/
+MTG,0000876437,False,MGIC Investment,MGIC INVESTMENT CORP
+MTW,0000061986,False,The Manitowoc Company,MANITOWOC CO INC
+MU,0000723125,True,Micron Technology,MICRON TECHNOLOGY INC
+MUR,0000717423,False,Murphy Oil,MURPHY OIL CORP
+MWW,,False,Monster Worldwide,
+MXIM,,False,Maxim Integrated Products,
+MYG,,False,Maytag,
+NAV,,False,Navistar International,
+NAVI,0002152623,False,Navient,"Navient Holdings, Inc."
+NBL,,False,Noble Energy,
+NBR,0001163739,False,Nabors Industries,NABORS INDUSTRIES LTD
+NCC,,False,National City Corporation,
+NCLH,0001513761,True,Norwegian Cruise Line Holdings,Norwegian Cruise Line Holdings Ltd.
+NCR,,False,NCR,
+NDAQ,0001120193,True,Nasdaq OMX Group,"NASDAQ, INC."
+NDSN,0000072331,True,Nordson Corporation,NORDSON CORP
+NE,0001895262,False,Noble Drilling,Noble Corp plc
+NEE,0000753308,True,FPL Group; NextEra Energy,NEXTERA ENERGY INC
+NEM,0001164727,True,Newmont,NEWMONT Corp /DE/
+NFB,,False,North Fork Bancorporation,
+NFLX,0001065280,True,Netflix,NETFLIX INC
+NFX,,False,Newfield Exploration,
+NI,0001111711,True,NiSource,NISOURCE INC.
+NKE,0000320187,True,"Nike, Inc.","NIKE, Inc."
+NKTR,0000906709,False,Nektar Therapeutics,NEKTAR THERAPEUTICS
+NLSN,,False,Nielsen Holdings,
+NOC,0001133421,True,Northrop Grumman,NORTHROP GRUMMAN CORP /DE/
+NOV,0001021860,False,National Oilwell Varco,NOV Inc.
+NOVL,,False,Novell,
+NOW,0001373715,True,ServiceNow,"ServiceNow, Inc."
+NRG,0001013871,True,NRG Energy,"NRG ENERGY, INC."
+NSC,0000702165,True,Norfolk Southern,NORFOLK SOUTHERN CORP
+NSM,,False,National Semiconductor,
+NTAP,0001002047,True,Network Appliance,"NetApp, Inc."
+NTRS,0000073124,True,Northern Trust,NORTHERN TRUST CORP
+NUE,0000073309,True,Nucor,NUCOR CORP
+NVDA,0001045810,True,Nvidia,NVIDIA CORP
+NVLS,,False,Novellus Systems,
+NVR,0000906163,True,NVR,NVR INC
+NWL,0000814453,False,Newell Brands,NEWELL BRANDS INC.
+NWS,0001564708,True,News Corp (Class B),NEWS CORP
+NWSA,0001564708,True,News Corporation,NEWS CORP
+NXPI,0001413447,True,NXP,NXP Semiconductors N.V.
+NXTL,,False,Nextel Communications,
+NYT,0000071691,False,The New York Times Company,NEW YORK TIMES CO
+NYX,,False,NYSE Euronext,
+O,0000726728,True,Realty Income,REALTY INCOME CORP
+ODFL,0000878927,True,Old Dominion Freight Line,"OLD DOMINION FREIGHT LINE, INC."
+ODP,,False,Office Depot,
+OGN,0001821825,False,Organon & Co.,Organon & Co.
+OI,0000812074,False,Owens-Illinois,"O-I Glass, Inc. /DE/"
+OKE,0001039684,True,ONEOK,ONEOK INC /NEW/
+OKTA,0001660134,True,"Okta, Inc.","Okta, Inc."
+OMC,0000029989,True,Omnicom Group,OMNICOM GROUP INC.
+OMX,,False,Boise Cascade; OfficeMax,
+ON,0001097864,True,ON Semiconductor,ON SEMICONDUCTOR CORP
+ONE,,False,Bank One,
+ORCL,0001341439,True,Oracle Corporation,ORACLE CORP
+ORLY,0000898173,True,O'Reilly Automotive,O REILLY AUTOMOTIVE INC
+OTIS,0001781335,True,Otis Worldwide,Otis Worldwide Corp
+OXY,0000797468,True,Occidental Petroleum,OCCIDENTAL PETROLEUM CORP /DE/
+P,0001474432,True,Everpure,"Everpure, Inc."
+PANW,0001327567,True,Palo Alto Networks,Palo Alto Networks Inc
+PAYC,0001590955,False,Paycom,"Paycom Software, Inc."
+PAYX,0000723531,True,Paychex,PAYCHEX INC
+PBCT,,False,People's United Financial,
+PBG,,False,Pepsi Bottling Group,
+PBI,0000078814,False,Pitney Bowes,PITNEY BOWES INC /DE/
+PCAR,0000075362,True,Paccar,PACCAR INC
+PCG,0001004980,True,Pacific Gas & Electric Company,PG&E Corp
+PCL,,False,Plum Creek Timber,
+PCP,,False,Precision Castparts,
+PCS,,False,Sprint PCS Group,
+PD,0001568100,False,Phelps Dodge,"PagerDuty, Inc."
+PDCO,,False,Patterson Companies,
+PEG,0000788784,True,Public Service Enterprise Group,PUBLIC SERVICE ENTERPRISE GROUP INC
+PENN,0000921738,False,Penn National Gaming,"PENN Entertainment, Inc."
+PEP,0000077476,True,PepsiCo,PEPSICO INC
+PETM,,False,PetSmart,
+PFE,0000078003,True,Pfizer,PFIZER INC
+PFG,0001126328,True,Principal Financial Group,PRINCIPAL FINANCIAL GROUP INC
+PG,0000080424,True,Procter & Gamble,PROCTER & GAMBLE Co
+PGL,,False,Peoples Energy,
+PGN,,False,Progress Energy,
+PGR,0000080661,True,Progressive Corporation,PROGRESSIVE CORP/OH/
+PH,0000076334,True,Parker Hannifin,Parker-Hannifin Corp
+PHA,,False,Pharmacia,
+PHM,0000822416,True,PulteGroup,PULTEGROUP INC/MI/
+PKG,0000075677,True,Packaging Corporation of America,PACKAGING CORP OF AMERICA
+PLD,0001045609,True,ProLogis,"Prologis, Inc."
+PLL,,False,Pall Corporation,
+PLTR,0001321655,True,Palantir Technologies,Palantir Technologies Inc.
+PM,0001413329,True,Philip Morris International,Philip Morris International Inc.
+PMCS,,False,PMC-Sierra,
+PMTC,,False,Parametric Technology,
+PNC,0000713676,True,PNC Financial Services,"PNC FINANCIAL SERVICES GROUP, INC."
+PNR,0000077360,True,Pentair,PENTAIR plc
+PNW,0000764622,True,Pinnacle West Capital,PINNACLE WEST CAPITAL CORP
+PODD,0001145197,True,Insulet,INSULET CORP
+POM,0001877971,False,Pepco Holdings,POMDOCTOR Ltd
+POOL,0000945841,False,Pool Corporation,POOL CORP
+PPG,0000079879,True,PPG Industries,PPG INDUSTRIES INC
+PPL,0000922224,True,PPL Corporation,PPL Corp
+PRGO,0001585364,False,Perrigo,PERRIGO Co plc
+PRU,0001137774,True,Prudential Financial,PRUDENTIAL FINANCIAL INC
+PSA,0001393311,True,Public Storage,Public Storage
+PSFT,,False,PeopleSoft,
+PSX,0001534701,True,Phillips 66,Phillips 66
+PTC,0000857005,True,PTC,PTC INC.
+PTV,,False,Pactiv,
+PVH,0000078239,False,PVH,PVH CORP. /DE/
+PVN,,False,Providian Financial,
+PWER,,False,Power-One,
+PWR,0001050915,True,Quanta Services,"QUANTA SERVICES, INC."
+PX,,False,Praxair,
+PXD,,False,Pioneer Natural Resources,
+PYPL,0001633917,True,PayPal Holdings,"PayPal Holdings, Inc."
+Q,0002058873,True,Qwest Communications,"Qnity Electronics, Inc."
+QCOM,0000804328,True,Qualcomm,QUALCOMM INC/DE
+QEP,,False,QEP Resources,
+QLGC,,False,QLogic,
+QRVO,,False,Qorvo,
+QTRN,,False,Quintiles Transnational,
+R,0000085961,False,Ryder System,RYDER SYSTEM INC
+RAI,,False,Reynolds American,
+RATL,,False,Rational Software,
+RBK,,False,Reebok International,
+RCL,0000884887,True,Royal Caribbean Cruises,ROYAL CARIBBEAN CRUISES LTD
+RDC,,False,Rowan Companies,
+RDDT,0001713445,True,Reddit,"Reddit, Inc."
+REG,0000910606,True,Regency Centers,REGENCY CENTERS CORP
+REGN,0000872589,True,Regeneron Pharmaceuticals,"REGENERON PHARMACEUTICALS, INC."
+RF,0001281761,True,Regions Financial,REGIONS FINANCIAL CORP
+RHI,0000315213,False,Robert Half International,ROBERT HALF INC.
+RHT,,False,Red Hat,
+RIG,0001451505,False,Transocean Sedco Forex,Transocean Ltd.
+RJF,0000720005,True,Raymond James Financial,RAYMOND JAMES FINANCIAL INC
+RKT,0001805284,True,Rocket Companies,"Rocket Companies, Inc."
+RL,0001037038,True,Polo Ralph Lauren,RALPH LAUREN CORP
+RMD,0000943819,True,ResMed,RESMED INC
+ROH,,False,Rohm and Haas,
+ROK,0001024478,True,Rockwell Automation,"ROCKWELL AUTOMATION, INC"
+ROL,0000084839,True,Rollins,ROLLINS INC
+ROP,0000882835,True,Roper Industries,ROPER TECHNOLOGIES INC
+ROST,0000745732,True,Ross Stores,"ROSS STORES, INC."
+RRC,0000315852,False,Range Resources,RANGE RESOURCES CORP
+RRD,,False,R. R. Donnelley,
+RSG,0001060391,True,Republic Services,"REPUBLIC SERVICES, INC."
+RSH,,False,RadioShack,
+RTN,,False,Raytheon Company,
+RTX,0000101829,True,Raytheon Technologies,RTX Corp
+RVTY,0000031791,True,PerkinElmer; Revvity,"REVVITY, INC."
+RX,,False,IMS Health,
+S,0001583708,False,Sprint Corporation; Sprint Nextel,"SentinelOne, Inc."
+SAF,,False,Safeco,
+SAI,,False,SAIC,
+SANM,0000897723,False,Sanmina,SANMINA CORP
+SBAC,0001034054,True,SBA Communications,SBA COMMUNICATIONS CORP
+SBL,,False,Symbol Technologies,
+SBNY,,False,Signature Bank,
+SBUX,0000829224,True,Starbucks,STARBUCKS CORP
+SCG,,False,SCANA,
+SCHW,0000316709,True,Charles Schwab; The Charles Schwab Corporation,SCHWAB CHARLES CORP
+SDS,,False,SunGard Data Systems,
+SE,0001703399,False,Spectra Energy,Sea Ltd
+SEBL,,False,Siebel Systems,
+SEDG,0001419612,False,SolarEdge,"SOLAREDGE TECHNOLOGIES, INC."
+SEE,,False,Sealed Air,
+SFA,,False,Scientific-Atlanta,
+SGP,0001778922,False,Schering-Plough,"SpyGlass Pharma, Inc."
+SHLD,,False,Sears Holdings,
+SHW,0000089800,True,Sherwin-Williams,SHERWIN WILLIAMS CO
+SIAL,,False,Sigma-Aldrich,
+SIG,0000832988,False,Signet Jewelers,SIGNET JEWELERS LTD
+SII,0001512920,False,Smith International,SPROTT INC.
+SIVB,,False,SVB Financial Group,
+SJM,0000091419,True,The J.M. Smucker Company,J M SMUCKER Co
+SKYD,0002041610,True,CBS Corporation; ViacomCBS; Paramount Global; Paramount Skydance; Skydance,Skydance Corp
+SLB,0000087347,True,Schlumberger,SLB LIMITED/NV
+SLE,,False,Sara Lee,
+SLG,0001040971,False,SL Green Realty,SL GREEN REALTY CORP
+SLM,0001032033,False,SLM Holding,SLM Corp
+SLR,,False,Solectron,
+SMCI,0001375365,True,Supermicro,"Super Micro Computer, Inc."
+SN,0001957132,True,SharkNinja,"SharkNinja, Inc."
+SNA,0000091440,True,Snap-on,Snap-on Inc
+SNDK,0002023554,True,SanDisk,Sandisk Corp
+SNI,,False,Scripps Networks Interactive,
+SNPS,0000883241,True,Synopsys,SYNOPSYS INC
+SNV,,False,Synovus Financial,
+SO,0000092122,True,Southern Company,SOUTHERN CO
+SOLS,0002064953,False,Solstice Advanced Materials,Solstice Advanced Materials Inc.
+SOLV,0001964738,True,Solventum,Solventum Corp
+SOTR,,False,SouthTrust,
+SOV,,False,Sovereign Bancorp,
+SPG,0001063761,True,Simon Property Group,SIMON PROPERTY GROUP INC.
+SPGI,0000064040,True,McGraw Hill Financial; S&P Global,S&P Global Inc.
+SPLS,,False,Staples,
+SRCL,,False,Stericycle,
+SRE,0001032208,True,Sempra Energy,SEMPRA
+SSP,0000832428,False,The E.W. Scripps Company,E.W. SCRIPPS Co
+STE,0001757898,True,Steris,STERIS plc
+STI,0001881551,False,SunTrust Banks,Solidion Technology Inc.
+STJ,,False,St. Jude Medical,
+STLD,0001022671,True,Steel Dynamics,STEEL DYNAMICS INC
+STR,,False,Questar,
+STT,0000093751,True,State Street,STATE STREET CORP
+STX,0001137789,True,Seagate Technology,Seagate Technology Holdings plc
+STZ,0000016918,True,Constellation Brands,"CONSTELLATION BRANDS, INC."
+SUN,0001552275,False,Sunoco,Sunoco LP
+SVU,,False,Supervalu,
+SW,0002005951,True,MeadWestvaco; WestRock; Smurfit Westrock,Smurfit Westrock plc
+SWK,0000093556,True,Stanley Black & Decker,"STANLEY BLACK & DECKER, INC."
+SWKS,0000004127,True,Skyworks Solutions,"SKYWORKS SOLUTIONS, INC."
+SWN,,False,Southwestern Energy,
+SWY,,False,Safeway,
+SYF,0001601712,True,Synchrony Financial,Synchrony Financial
+SYK,0000310764,True,Stryker,STRYKER CORP
+SYY,0000096021,True,Sysco,Sysco Holdings Corp
+T,0000732717,True,SBC Communications; AT&T Inc.,AT&T INC.
+TAP,0000024545,False,Adolph Coors Company; Molson Coors Brewing Company,MOLSON COORS BEVERAGE CO
+TAP.B,,False,Travelers Property Casualty (Class B),
+TDC,0000816761,False,Teradata,TERADATA CORP /DE/
+TDG,0001260221,True,TransDigm Group,TransDigm Group INC
+TDY,0001094285,True,Teledyne,TELEDYNE TECHNOLOGIES INC
+TE,0001992243,False,TECO Energy,T1 Energy Inc.
+TECH,,False,Bio-Techne,
+TEG,,False,Integrys Energy Group,
+TEK,,False,Tektronix,
+TEL,0001385157,True,Tyco Electronics,TE Connectivity plc
+TER,0000097210,True,Teradyne,"TERADYNE, INC"
+TEX,0000097216,False,Terex,TEREX CORP
+TFC,0000092230,True,BB&T Corporation; Truist Financial,TRUIST FINANCIAL CORP
+TFCF,,False,Twenty-First Century Fox (Class B),
+TFCFA,,False,Twenty-First Century Fox (Class A),
+TFX,0000096943,False,Teleflex,TELEFLEX INC
+TGNA,,False,Gannett; TEGNA,
+TGT,0000027419,True,Target Corporation,TARGET CORP
+THC,0000070318,False,Tenet Healthcare,TENET HEALTHCARE CORP
+TIE,,False,Titanium Metals,
+TIF,,False,Tiffany & Co.,
+TIN,,False,Temple-Inland,
+TJX,0000109198,True,TJX Companies,TJX COMPANIES INC /DE/
+TKO,0001973266,True,TKO Group Holdings,"TKO Group Holdings, Inc."
+TLAB,,False,Tellabs,
+TMO,0000097745,True,Thermo Electron,THERMO FISHER SCIENTIFIC INC.
+TMUS,0001283699,True,T-Mobile US,"T-Mobile US, Inc."
+TNB,,False,Thomas & Betts,
+TOY,,False,"Toys ""R"" Us",
+TPL,0001811074,True,Texas Pacific Land Corporation,Texas Pacific Land Corp
+TPR,0001116132,True,Coach; Tapestry,"TAPESTRY, INC."
+TRB,,False,Tribune Company,
+TRGP,0001389170,True,Targa Resources,Targa Resources Corp.
+TRIP,0001526520,False,TripAdvisor,"TripAdvisor, Inc."
+TRMB,0000864749,True,Trimble,TRIMBLE INC.
+TROW,0001113169,True,T. Rowe Price Associates,PRICE T ROWE GROUP INC
+TRV,0000086312,True,The St. Paul Companies; The St. Paul Travelers Companies; The Travelers Companies,"TRAVELERS COMPANIES, INC."
+TSCO,0000916365,True,Tractor Supply,TRACTOR SUPPLY CO /DE/
+TSG,,False,Sabre Holdings,
+TSLA,0001318605,True,Tesla,"Tesla, Inc."
+TSN,0000100493,True,Tyson Foods,"TYSON FOODS, INC."
+TSS,,False,Total System Services,
+TT,0001466258,True,American Standard Companies; Trane,Trane Technologies plc
+TTD,0001671933,False,The Trade Desk,"Trade Desk, Inc."
+TTWO,0000946581,True,Take-Two Interactive,TAKE TWO INTERACTIVE SOFTWARE INC
+TUP,,False,Tupperware,
+TWC,,False,Time Warner Cable,
+TWLO,0001447669,True,Twilio,TWILIO INC
+TWTR,,False,Twitter,
+TWX,,False,America Online; Time Warner,
+TXN,0000097476,True,Texas Instruments,TEXAS INSTRUMENTS INC
+TXT,0000217346,True,Textron,TEXTRON INC
+TXU,,False,TXU Corporation,
+TYC,,False,Tyco International,
+TYL,0000860731,True,Tyler Technologies,TYLER TECHNOLOGIES INC
+UA,0001336917,False,Under Armour,"Under Armour, Inc."
+UA.C,,False,Under Armour (Class C),
+UAA,0001336917,False,Under Armour (Class A),"Under Armour, Inc."
+UAL,0000100517,True,United Continental Holdings,"United Airlines Holdings, Inc."
+UBER,0001543151,True,Uber,"Uber Technologies, Inc"
+UCL,0001775898,False,Unocal,uCloudlink Group Inc.
+UDR,0000074208,True,UDR,"UDR, Inc."
+UHS,0000352915,True,Universal Health Services,UNIVERSAL HEALTH SERVICES INC
+UIS,0000746838,False,Unisys,UNISYS CORP
+ULTA,0001403568,True,Ulta Salon Cosmetics & Fragrance,"Ulta Beauty, Inc."
+UNH,0000731766,True,UnitedHealth Group,UNITEDHEALTH GROUP INC
+UNM,0000005513,False,Unum,Unum Group
+UNP,0000100885,True,Union Pacific Corporation,UNION PACIFIC CORP
+UPC,0001809616,False,Union Planters,Universe Pharmaceuticals INC
+UPS,0001090727,True,United Parcel Service,UNITED PARCEL SERVICE INC
+URBN,0000912615,False,Urban Outfitters,URBAN OUTFITTERS INC
+URI,0001067701,True,United Rentals,"UNITED RENTALS, INC."
+USB,0000036104,True,U.S. Bancorp,US BANCORP \DE\
+UST,,False,UST Inc.,
+UVN,,False,Univision Communications,
+V,0001403161,True,Visa,VISA INC.
+VAR,,False,Varian Medical Systems,
+VC,0001111335,False,Visteon,VISTEON CORP
+VEEV,0001393052,True,Veeva Systems,VEEVA SYSTEMS INC
+VFC,0000103379,False,VF Corporation,V F CORP
+VIAB,,False,Viacom,
+VICI,0001705696,True,Vici Properties,VICI PROPERTIES INC.
+VLO,0001035002,True,Valero Energy,VALERO ENERGY CORP/TX
+VLTO,0001967680,True,Veralto,Veralto Corp
+VMC,0001396009,True,Vulcan Materials,Vulcan Materials CO
+VMRK,0000906107,True,Equity Residential; Vivmark Residential,VIVMARK RESIDENTIAL
+VNO,0000899689,False,Vornado Realty Trust,VORNADO REALTY TRUST
+VNT,0001786842,False,Vontier,Vontier Corp
+VRSK,0001442145,True,Verisk Analytics,"Verisk Analytics, Inc."
+VRSN,0001014473,True,VeriSign,VERISIGN INC/CA
+VRT,0001674101,True,Vertiv,Vertiv Holdings Co
+VRTS,0000883237,False,Veritas Software,"VIRTUS INVESTMENT PARTNERS, INC."
+VRTX,0000875320,True,Vertex Pharmaceuticals,VERTEX PHARMACEUTICALS INC / MA
+VST,0001692819,True,Vistra,Vistra Corp.
+VTR,0000740260,True,Ventas,"Ventas, Inc."
+VTRS,0001792044,True,Mylan Laboratories; Viatris,Viatris Inc
+VYLR,0002128626,True,Vylor,Vylor Inc.
+VZ,0000732712,True,Verizon Communications,VERIZON COMMUNICATIONS INC
+WAB,0000943452,True,Wabtec,WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP
+WAT,0001000697,True,Waters Corporation,WATERS CORP /DE/
+WB,0001595761,False,Wachovia,WEIBO Corp
+WBA,,False,Walgreen Co.; Walgreens Boots Alliance,
+WBD,,False,Warner Bros. Discovery,
+WCG,,False,WellCare,
+WDAY,0001327811,True,"Workday, Inc.","Workday, Inc."
+WDC,0000106040,True,Western Digital,WESTERN DIGITAL CORP
+WEC,0000783325,True,Wisconsin Energy,"WEC ENERGY GROUP, INC."
+WELL,0000766704,True,Health Care REIT; Welltower,WELLTOWER INC.
+WEN,0000030697,False,Wendy's International,Wendy's Co
+WFC,0000072971,True,Wells Fargo,WELLS FARGO & COMPANY/MN
+WFM,,False,Whole Foods Market,
+WFR,,False,MEMC Electronic Materials,
+WFT,,False,Weatherford International,
+WHR,0000106640,False,Whirlpool Corporation,WHIRLPOOL CORP /DE/
+WIN,,False,Winn-Dixie Stores,
+WLTW,,False,Willis Towers Watson,
+WM,0000823768,True,Washington Mutual,WASTE MANAGEMENT INC
+WMB,0000107263,True,Williams Companies,"WILLIAMS COMPANIES, INC."
+WMT,0000104169,True,Walmart,Walmart Inc.
+WOR,0000108516,False,Worthington Industries,"WORTHINGTON ENTERPRISES, INC."
+WPX,,False,WPX Energy,
+WRB,0000011544,True,W. R. Berkley Corporation,BERKLEY W R CORP
+WSM,0000719955,True,"Williams-Sonoma, Inc.",WILLIAMS SONOMA INC
+WST,0000105770,True,West Pharmaceutical Services,WEST PHARMACEUTICAL SERVICES INC
+WTW,0001140536,True,Willis Towers Watson,WILLIS TOWERS WATSON PLC
+WU,0001365135,False,Western Union,Western Union CO
+WWY,,False,Wm. Wrigley Jr. Company,
+WY,0000106535,True,Weyerhaeuser,WEYERHAEUSER CO
+WYE,,False,Wyeth,
+WYN,,False,Wyndham Worldwide,
+WYNN,0001174922,True,Wynn Resorts,WYNN RESORTS LTD
+X,,False,United States Steel,
+XEC,,False,Cimarex Energy,
+XEL,0000072903,True,Xcel Energy,XCEL ENERGY INC
+XL,,False,XL Capital,
+XLNX,,False,Xilinx,
+XOM,0002115436,True,Exxon Mobil,ExxonMobil Holdings Corp
+XRAY,0000818479,False,Dentsply International,DENTSPLY SIRONA Inc.
+XRX,0001770450,False,Xerox,Xerox Holdings Corp
+XTO,,False,XTO Energy,
+XYL,0001524472,True,Xylem,Xylem Inc.
+XYZ,0001512673,True,"Block, Inc.","Block, Inc."
+YHOO,,False,Yahoo!,
+YUM,0001041061,True,Tricon Global Restaurants,YUM BRANDS INC
+ZBH,0001136869,True,Zimmer Biomet Holdings,"ZIMMER BIOMET HOLDINGS, INC."
+ZBRA,0000877212,True,Zebra Technologies,ZEBRA TECHNOLOGIES CORP
+ZION,0000109380,False,Zions Bancorporation,"ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/"
+ZTS,0001555280,True,Zoetis,Zoetis Inc.

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>วันนี้ทำอะไร</title>
+<meta name="claude:search" content="หน้าภาษาไทยที่บอกว่าวันนี้พอร์ตหุ้นสหรัฐแบบกระดาษต้องทำอะไร มีผังที่นั่ง 13 ที่ แตะเพื่อดูว่าโมเดลแต่ละตัวฟังข้อมูลอะไรและทำไมถึงเข้าหรือออก ย้อนดูพอร์ตทุกเดือนตั้งแต่ปี 2016 และบันทึกผลจริงหลังเริ่ม หน้าสีเหลืองตัดดำ เหมือนแดชบอร์ดพอร์ตลงทุนที่อธิบายตัวเอง">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wdth,wght@62.5..100,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#12110d);--ink:light-dark(#15130c,#f3f0e6);--dim:light-dark(#5d594c,#b3ad9c);--line:light-dark(#dedbd0,#35322a);--soft:light-dark(#f3f2ec,#1c1a14);
+ --stage:light-dark(#ffd23c,#1c1a12);--on:light-dark(#15130c,#ffd23c);--onfill:light-dark(#15130c,#ffd23c);--ontext:light-dark(#ffd23c,#15130c);--stagedim:light-dark(#5a4a08,#c3b88f);
+ --go:light-dark(#1f3fff,#93a5ff);--s1:light-dark(#1f3fff,#7088ff);--s2:light-dark(#b85400,#c96f1e);--ctx:light-dark(#77736a,#a3a093);--up:light-dark(#0b6b3a,#58c98c);--down:light-dark(#b3261e,#ff8f85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 "Noto Sans Thai","IBM Plex Sans Thai",Loma,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,.big,.tick{font-stretch:62.5%;font-weight:900}
+h2{font-size:clamp(34px,6vw,52px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h3{font-size:24px;line-height:1.3;margin:0}
+p{margin:0 0 12px;max-width:62ch}
+a{color:var(--go)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:4px}
+.in{max-width:1160px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+.dim{color:var(--dim)}.small{font-size:14.5px;line-height:1.55}
+.up{color:var(--up)}.down{color:var(--down)}
+nav{position:sticky;top:0;z-index:5;background:var(--stage);border-bottom:2px solid var(--on)}
+nav .in{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;padding:0 clamp(8px,2.4vw,14px);min-height:48px;display:flex;align-items:center;color:var(--on);text-decoration:none;font-weight:700;font-size:16px}
+nav a:first-child{margin-left:-8px}
+nav a[aria-current]{box-shadow:inset 0 -5px var(--on)}
+.stage{background:var(--stage);color:var(--on)}
+.stage .in{display:grid;gap:28px 56px;padding-block:clamp(24px,4vw,56px) clamp(32px,5vw,64px)}
+h1{font-size:clamp(54px,14.5vw,112px);line-height:1.08;margin:6px 0 14px;text-wrap:balance}
+.stage p{color:var(--stagedim);margin-bottom:6px}.stage p b{color:var(--on)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;font-size:15px;line-height:1.4}
+.next div{border-top:2px solid var(--on);padding-top:6px}
+.next .big{display:block;font-size:clamp(24px,7vw,40px);line-height:1.25;white-space:nowrap}
+.hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;padding:0 4px}
+.seat{position:relative;aspect-ratio:1/1.14;border:2px solid var(--on);border-radius:26px 26px 5px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-bottom:19%;color:var(--on);animation:sit .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--i)*28ms)}
+.seat::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-2px;height:17%;border:2px solid var(--on);border-radius:7px;background:var(--stage)}
+.seat.has{background:var(--onfill);color:var(--ontext)}.seat.has::after{background:var(--onfill)}
+.seat.zero{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--on) 26%,transparent) 6px 8px)}
+.seat:not(.has):not(.zero){border-style:dashed}
+.seat:hover{transform:translateY(-3px)}.seat{transition:transform .15s}
+.tick{font-size:clamp(19px,5.4vw,32px);line-height:1.15;white-space:nowrap}
+.hall .th{font-size:clamp(15px,4.5vw,28px)}
+.seat .m{font-size:clamp(13px,3.4vw,17px);font-weight:700;line-height:1.2}
+.dots{display:flex;gap:4px;margin-top:5px}.dots i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor}.dots i.y{background:currentColor}
+.park{aspect-ratio:1/1.14;border-radius:5px;background:color-mix(in srgb,var(--on) 13%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--on);animation:sit .45s backwards;animation-delay:calc(var(--i)*28ms)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:14px;color:var(--stagedim)}
+.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:16px;height:16px;border:2px solid var(--on);border-radius:6px 6px 2px 2px}.key .a{background:var(--onfill)}.key .c{border-style:dashed}.key .d{border:0;border-radius:2px;background:color-mix(in srgb,var(--on) 18%,transparent)}
+@keyframes sit{from{opacity:0;transform:translateY(-14px) scale(.94)}}
+section{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.alert{background:var(--down);color:light-dark(#fff,#15130c);font-weight:700;padding:12px 0}
+.orders{margin:10px 0 0;padding:0;list-style:none;border-top:2px solid var(--on)}
+.orders li{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:baseline;border-bottom:1px solid var(--on);padding:8px 0}
+.orders b{font-size:20px}
+.cash{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin:16px 0 20px}
+.cash label{font-weight:700}.cash input{display:block;font:inherit;font-size:28px;font-weight:700;width:210px;min-height:52px;padding:2px 14px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+.hold{display:grid;grid-template-columns:minmax(84px,auto) 1fr auto;gap:0 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.hold .tick{font-size:26px}.hold .bar{height:16px;border-radius:0 4px 4px 0;background:var(--ink)}.hold.p .bar{background:var(--ctx)}
+.hold .val{text-align:right;font-weight:700}.hold .val small{display:block;font-weight:400;color:var(--dim);font-size:14px}
+.hold .why{grid-column:1/-1;font-size:14.5px;color:var(--dim)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 24px;margin:26px 0 52px;padding:0;list-style:none}
+.flow li{border-top:3px solid var(--ink);padding-top:10px}.flow .big{font-size:44px;line-height:1.15;display:block}.flow b{display:block}
+.mods{border-top:2px solid var(--ink)}
+.mod{display:grid;grid-template-columns:104px 1fr auto;gap:2px 18px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);min-height:64px}
+.mod:hover .tick{color:var(--go)}.mod .tick{font-size:27px}.mod .st{font-weight:700;text-align:right;white-space:nowrap}.mod .dots{margin:0}
+.mod .st span{display:flex;justify-content:flex-end;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin:22px 0 8px}
+.nums>div{border-top:3px solid var(--ink);padding-top:8px}.nums .big{display:block;font-size:clamp(32px,8vw,56px);line-height:1.15}.nums small{display:block;font-size:14px;color:var(--dim)}
+.grid{position:relative;margin:26px 0 6px;touch-action:pan-y}.grid svg{display:block;width:100%;cursor:crosshair}
+svg text{font:400 13px "Noto Sans Thai",Loma,sans-serif;fill:var(--dim)}svg text.r{fill:var(--ink);font-weight:500}
+.step{display:flex;align-items:center;gap:10px}.step button{flex:none;min-width:48px;min-height:48px;border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:20px}
+.step input{flex:1;height:48px;accent-color:var(--ink)}
+.month{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px;margin-top:22px}
+.month h3{font-size:32px}
+table{border-collapse:collapse;width:100%;margin-top:14px}th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--dim);font-weight:500;vertical-align:bottom}th:first-child,td:first-child{text-align:left;font-weight:700}
+.chart{margin-top:18px}.chart svg{display:block;width:100%;touch-action:pan-y}.read{background:var(--soft);padding:10px 14px;display:grid;gap:2px;font-size:15px}.read div{display:flex;justify-content:space-between;gap:12px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px}.lg i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.empty{background:var(--soft);padding:clamp(22px,4vw,44px);margin-top:18px;border-radius:6px}.empty .big{font-size:clamp(44px,10vw,84px);line-height:1.1;display:block}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:400}details[open] summary::after{content:"−"}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.row>b{flex:none;font-weight:700;text-align:right;max-width:60%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 64px}
+dialog{width:min(640px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;overflow-y:auto}
+dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s ease-out}@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.dh{position:sticky;top:0;z-index:2;background:var(--stage);color:var(--on);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.dh .tick{font-size:38px}
+.dh button{min-width:48px;min-height:48px;font-size:30px;line-height:1}
+.db{padding:20px 20px 32px}.idea{font-size:20px;line-height:1.55;font-weight:500}
+.vote{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.vote .yn{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px;font-stretch:62.5%}.vote .yn.y{background:var(--ink);color:var(--bg)}
+.vote ul{margin:6px 0;padding-left:1.1em}.vote li{margin:0}
+@media(min-width:900px){.flow{grid-template-columns:repeat(3,1fr);gap:30px 44px}.stage .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}.month{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}dialog{margin:auto;border-radius:18px}h1{font-size:clamp(72px,8.4vw,112px)}.tick{font-size:30px}}
+@media(max-width:520px){.mod{grid-template-columns:88px 1fr}.mod .txt{grid-column:1/-1;grid-row:2}.mod .st{grid-column:2}.hold{grid-template-columns:74px 1fr auto;gap:0 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="ส่วนของหน้า"><div class="in"><a href="#today">วันนี้</a><a href="#hold">ถืออะไร</a><a href="#models">โมเดล</a><a href="#past">ย้อนหลัง</a><a href="#real">ผลหลังเริ่ม</a></div></nav>
+<div id="alerts"></div>
+<header class="stage" id="today"><div class="in">
+ <div><p id="date"></p><h1 id="headline">กำลังโหลด…</h1><div id="lead"></div></div>
+ <div><p class="small" id="hallnote"></p><div class="hall" id="hall"></div><div class="key"><span><i class="a"></i>ได้เงิน</span><span><i class="c"></i>ยังไม่เข้า</span><span><i class="d"></i>ที่พักเงิน</span><span>จุดทึบคือเสียง “ใช่” · แตะที่นั่งเพื่อดูเหตุผล</span></div></div>
+</div></header>
+<main>
+<section id="hold"><div class="in"><h2 id="holdh">ควรถืออะไร</h2><p class="dim" id="holdnote"></p>
+ <div class="cash"><label for="money">เงินทั้งหมดของคุณ ($)<input id="money" inputmode="numeric" autocomplete="off"></label><span class="dim small">พิมพ์ยอดของคุณ ตัวเลขเก็บในเครื่องนี้เท่านั้น</span></div>
+ <div id="holds"></div><div id="preview"></div></div></section>
+<section id="models"><div class="in"><h2>โมเดลตัดสินใจยังไง</h2><p>หุ้นแต่ละกลุ่มมีที่นั่งและโมเดลของตัวเอง แต่ละโมเดลฟังข้อมูลธุรกิจ งบบริษัท และราคา แล้วทั้งพอร์ตเดินตาม 6 ขั้นนี้</p>
+ <ol class="flow" id="flow"></ol><h3>โมเดลทั้ง 13 ตัว</h3><p class="dim">แตะเพื่อดูว่าฟังอะไร ตอนนี้โหวตอะไร และย้อนหลังเป็นยังไง</p><div class="mods" id="mods"></div></div></section>
+<section id="past"><div class="in"><h2>ย้อนดูพอร์ตทุกเดือน</h2><p id="pastnote"></p><div class="nums" id="pastnums"></div><p><b>ตัวเลขที่ควรใช้วางแผนคือ 10–18% ต่อปี และลงหนัก 35–45%</b> <span class="dim">(ประเมิน ไม่ใช่คำนวณ)</span></p><p class="dim small" id="pastread"></p>
+ <div class="grid" id="grid"></div><div class="step"><button id="prev" aria-label="เดือนก่อนหน้า">‹</button><input type="range" id="scrub" min="0" step="1" aria-label="เลือกเดือน"><button id="nextm" aria-label="เดือนถัดไป">›</button></div>
+ <div class="month" id="month" aria-live="polite"></div><details style="margin-top:28px"><summary>ผลรายปี</summary><table id="years"></table></details></div></section>
+<section id="real"><div class="in"><h2>ผลหลังเริ่มใช้</h2><p class="dim">พอร์ตกระดาษที่เดินไปข้างหน้าจริง ไม่ได้คำนวณย้อนหลัง</p><div id="realbox"></div></div></section>
+<section><div class="in cols"><div><h3>สัญญาณตลาดตอนนี้</h3><p class="dim small">ดูประกอบเท่านั้น ยังไม่มีสัญญาณเตือนวิกฤตตัวไหนผ่านการทดสอบของเรา</p><div id="signs"></div></div>
+ <div><h3>ข้อมูลสดแค่ไหน</h3><div id="fresh"></div></div>
+ <div><h3>ก่อนเชื่อหน้านี้</h3><p>โมเดลนี้ยังพิสูจน์ฝีมือไม่ได้ ผลย้อนหลังใช้หุ้นที่เลือกตอนรู้ผลแล้ว และอาจลงหนัก 35–45% จากจุดสูงสุด (ประเมิน)</p><p>ทั้งหมดเป็นพอร์ตกระดาษเพื่อทดสอบ ไม่ใช่คำแนะนำการลงทุน</p></div></div></section>
+</main>
+<dialog id="sheet" aria-labelledby="sheett"></dialog>
+<script>
+"use strict";
+{
+const $=i=>document.getElementById(i),TH="ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" "),WD="อาทิตย์ จันทร์ อังคาร พุธ พฤหัส ศุกร์ เสาร์".split(" ");
+const day=s=>`${+s.slice(8,10)} ${TH[+s.slice(5,7)-1]} ${s.slice(0,4)}`,short=s=>`${+s.slice(8,10)} ${TH[+s.slice(5,7)-1]}`;
+const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),pc=(f,d=1)=>(f*100).toFixed(d)+"%",sg=(f,d=1)=>(f>0?"+":f<0?"−":"")+Math.abs(f*100).toFixed(d)+"%",tone=f=>f>0?"up":f<0?"down":"";
+const dateIn=z=>new Intl.DateTimeFormat("en-CA",{timeZone:z,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const h=(t,a,...k)=>{const n=document.createElement(t);for(const q in a||{})if(a[q]!=null&&a[q]!==false)q.startsWith("on")?n.addEventListener(q.slice(2),a[q]):n.setAttribute(q,a[q]);n.append(...k.flat(9).filter(x=>x!=null&&x!==false));return n};
+const sv=(t,a,p,x)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",t);for(const q in a)n.setAttribute(q,a[q]);if(x!=null)n.textContent=x;p.append(n);return n};
+const put=(i,...k)=>$(i).replaceChildren(...k.flat(9).filter(x=>x!=null&&x!==false));
+const keep=v=>{try{if(v===undefined)return localStorage.getItem("today.amount");localStorage.setItem("today.amount",v)}catch(e){return null}};
+const num=s=>{const v=Number(String(s??"").replace(/[,\s$]/g,""));return Number.isFinite(v)&&v>0&&v<1e10?v:null};
+const PARK={GLD:"ทองคำ",XLP:"ของใช้จำเป็น",XLU:"ไฟฟ้า น้ำ"};
+let J,V,H,M,amount=num(keep())||10000,cur,charted=[];
+const seatOf=t=>V.seats.find(s=>s.id===t||s.members.includes(t)),dots=s=>h("span",{class:"dots","aria-hidden":"true"},s.votes.map(v=>h("i",{class:v.yes?"y":null})));
+const state=s=>!s.inside?"ยังไม่เข้า":s.money<=0?"ผ่าน แต่ได้เงิน 0":s.half?"เข้าครึ่งเดียว":"เข้า";
+
+function today(){
+ const now=new Date().toISOString().slice(0,19)+"Z",o=J.official,n=J.next,age=J.asof?gap(J.asof,dateIn("America/New_York")):999,local=dateIn("Asia/Bangkok");
+ const act=o&&now>=o.act_from&&now<=o.act_until,soon=o&&now<o.act_from,late=(now>=n.act_from&&(!o||o.decision<n.decision))||age>4||!J.view||(J.missed||[]).some(d=>!o||d>o.decision);
+ const al=[...(age>4?[J.asof?`ข้อมูลเก่า ล่าสุดคือราคาปิดวันที่ ${day(J.asof)} (${age} วันแล้ว) อย่าเพิ่งทำตามหน้านี้`:"ยังไม่มีข้อมูลที่ใช้ได้"]:[]),...(J.problems||[])];
+ put("alerts",al.map(t=>h("div",{class:"alert",role:"alert"},h("div",{class:"in"},t))));
+ put("date",`วัน${WD[new Date(local+"T12:00:00").getDay()]}ที่ ${day(local)}`);
+ $("headline").textContent=act?"วันนี้ต้องปรับพอร์ต":late?"ยังบอกไม่ได้ รอข้อมูลใหม่":!o?"ยังไม่ต้องทำอะไร":"วันนี้ไม่ต้องทำอะไร";
+ const left=gap(local,n.decision),ch=o?o.changes.filter(c=>c.after!==c.before):[];
+ const list=(act||soon)&&[h("p",null,act?"ทำตามรายการนี้ก่อนตลาดสหรัฐปิด":`เตรียมไว้สำหรับวันที่ ${day(o.trade)}`),o.late&&h("p",null,"คำตัดสินรอบนี้ออกช้ากว่าปกติ"),h("ul",{class:"orders"},ch.map(c=>h("li",null,h("span",null,c.action),h("b",null,c.asset),h("span",{style:"text-align:right"},h("b",null,c.after?`ให้มีรวม ${usd(c.after*amount)}`:"ขายทั้งหมด"),h("br"),h("span",{class:"small"},`${pc(c.before)} → ${pc(c.after)}`))))),ch.length>0&&h("p",{class:"small"},"คิดจากยอด ",usd(amount)," ",h("a",{href:"#hold",style:"color:inherit"},"แก้ยอดของคุณ")," · ตัวอื่นปรับให้ตรงยอดในหัวข้อ “ควรถืออะไร”"),!ch.length&&h("p",null,"สัดส่วนเป้าหมายเท่าเดิม")];
+ put("lead",list||h("p",null,!o?"รอบแรกยังไม่เริ่ม สิ่งที่เห็นในหน้านี้คือตัวอย่างจากข้อมูลล่าสุด":"โมเดลตัดสินเดือนละครั้ง ระหว่างนี้ถือตามเดิม"),
+  h("div",{class:"next"},h("div",null,h("span",{class:"big"},left>0?`อีก ${left} วัน`:left===0?"วันนี้":"รอผล"),`ตัดสิน ${day(n.decision)}`),h("div",null,h("span",{class:"big"},short(n.trade)),"วันปรับพอร์ต"),h("div",null,h("span",{class:"big"},J.asof?short(J.asof):"–"),"ราคาปิดล่าสุด")));
+}
+function hall(){
+ $("hallnote").textContent=J.official?`ตามคำตัดสินวันที่ ${day(V.decision)}`:`ตัวอย่างจากราคาปิดวันที่ ${day(V.decision)}`;const w=Object.fromEntries(V.holdings.map(x=>[x.asset,x.share])),L=[...V.seats].sort((a,b)=>b.money-a.money||b.inside-a.inside||b.votes.filter(v=>v.yes).length-a.votes.filter(v=>v.yes).length);
+ put("hall",L.map((s,i)=>h("button",{class:"seat"+(s.money>0?" has":s.inside?" zero":""),style:`--i:${i}`,"aria-label":`${s.name} ${state(s)} สัดส่วน ${pc(s.money)} เสียงใช่ ${s.votes.filter(v=>v.yes).length} จาก 3 เปิดดูเหตุผล`,onclick:()=>sheet(s.id)},h("span",{class:"tick"+(/[ก-๙]/.test(M[s.id].short)?" th":"")},M[s.id].short),h("span",{class:"m"},s.money>0?pc(s.money):s.inside?"0%":"–"),dots(s))),
+  Object.keys(PARK).map((t,i)=>h("div",{class:"park",style:`--i:${13+i}`},h("span",{class:"tick"},t),h("span",{class:"m"},pc(w[t]||0)),h("span",{class:"small"},PARK[t]))));
+}
+function holds(){
+ const o=J.official,src=V,box=$("money");
+ $("holdh").textContent=o?"ควรถืออะไร":"ตัวอย่าง: ถ้าเริ่มวันนี้จะถืออะไร";$("holdnote").textContent=o?`ตามคำตัดสินวันที่ ${day(o.decision)}`:`ยังไม่ต้องซื้อ คิดจากราคาปิดวันที่ ${day(src.decision)} คำตัดสินจริงวันที่ ${day(J.next.decision)} อาจต่างจากนี้`;
+ const G=[];for(const x of src.holdings){const t=seatOf(x.asset),g=t&&t.members.length>1&&G.find(q=>q.s===t);if(g){g.a.push(x);g.v+=x.share}else G.push({s:t,a:[x],v:x.share})}
+ G.sort((p,q)=>!p.s-!q.s||q.v-p.v);const top=Math.max(...G.map(g=>g.v)),why=g=>{const n=g.s.votes.filter(v=>v.yes);return `โหวตใช่ ${n.length} จาก 3 (${n.map(v=>v.name).join(", ")})`+(g.s.half?" · ถือครึ่งเดียวเพราะเดือนล่าสุดลง":"")},pk=G.filter(g=>!g.s),pv=pk.reduce((t,g)=>t+g.v,0);
+ const row=g=>{const multi=g.a.length>1,k=[h("span",{class:"tick"},multi?M[g.s.id].short:g.a[0].asset),h("span",{class:"bar",style:`width:${100*g.v/top}%`}),h("span",{class:"val"},usd(g.v*amount),h("small",null,pc(g.v))),multi&&h("span",{class:"why"},h("b",{style:"color:var(--ink)"},g.a.map(x=>`${x.asset} ${usd(x.share*amount)}`).join("  ·  "))),h("span",{class:"why"},g.s?why(g):g.a[0].name)];return g.s?h("button",{class:"hold",onclick:()=>sheet(g.s.id)},k):h("div",{class:"hold p"},k)};
+ const draw=()=>put("holds",h("h3",null,`หุ้น ${pc(1-pv)}`),G.filter(g=>g.s).map(row),h("h3",{style:"margin-top:32px"},`ที่พักเงิน ${pc(pv)}`),h("p",{class:"dim small"},"เงินที่ไม่มีที่นั่งรอตรงนี้ ไม่ใช่เงินสดและลงหนักได้เหมือนกัน ปี 2020 กองทุนสาธารณูปโภค XLU เคยลง 36%"),pk.map(row));
+ if(!box.value)box.value=amount.toLocaleString("en-US");
+ box.oninput=()=>{const v=num(box.value);amount=v||10000;if(v)keep(v);draw();today()};draw();
+ const c=(J.preview_changes||[]).filter(c=>Math.abs(c.after-c.before)>=.0005);
+ put("preview",o&&h("details",{style:"margin-top:20px"},h("summary",null,c.length?`ถ้าตัดสินวันนี้ จะเปลี่ยน ${c.length} ตัว`:"ถ้าตัดสินวันนี้ จะไม่เปลี่ยนอะไร"),h("p",{class:"dim small"},"ดูล่วงหน้าเท่านั้น ผลจริงอาจเปลี่ยนก่อนวันตัดสิน"),c.map(c=>h("div",{class:"row"},h("b",null,c.asset),h("span",null,`${pc(c.before)} → ${pc(c.after)}`)))));
+}
+function models(){
+ const S=V.seats,b=V.book,inn=S.filter(s=>s.inside).length,half=S.filter(s=>s.half).length,first=[...S].sort((a,b)=>b.money-a.money)[0];
+ put("flow",[[`${inn} จาก 13`,"ที่นั่งที่ผ่านการโหวต","แต่ละโมเดลมี 3 เสียง ต้องได้ “ใช่” อย่างน้อย 2 เสียงถึงจะเข้า"],[`${half} ตัว`,"ถูกลดเหลือครึ่ง","12 เดือนที่ผ่านมาขึ้น แต่เดือนล่าสุดลง โมเดลจึงถือแค่ครึ่ง"],[pc(first.money),`มากสุดคือ ${M[first.id].short}`,"ตัวที่ผ่านถูกจัดอันดับว่าน่าจะโตแค่ไหน อันดับหนึ่งได้ 2 เท่าของส่วนแบ่งปกติ (1 ใน 13) อันดับท้ายได้ 0"],
+  [b.spy_above?"× "+(+b.size_factor.toFixed(2)):"× 1",b.spy_above?"ตลาดเอื้อ จึงเพิ่มหุ้น":"ตลาดไม่เอื้อ ไม่เพิ่มหุ้น",`S&P 500 อยู่${b.spy_above?"เหนือ":"ใต้"}ค่าเฉลี่ย 10 เดือน ${pc(Math.abs(b.spy_month/b.spy_line-1))}`+(b.spy_above&&b.size_factor>1?` ถ้าปิดเดือนใต้เส้น หุ้นจะเหลือราว ${pc((1-b.parked)/b.size_factor,0)}`:"")],["45%","เพดานของหุ้นชิป",`ลดความเสียหายเวลาชิปลงพร้อมกัน ตอนนี้ชิปอยู่ที่ ${pc(Math.min(b.chips_before_cap,b.chips_cap))}`],[pc(b.parked),"ไปอยู่ที่พักเงิน","เงินที่ไม่มีที่นั่งไปทอง ของใช้จำเป็น และสาธารณูปโภค เท่าๆ กัน"]].map(([n,t,d])=>h("li",null,h("span",{class:"big"},n),h("b",null,t),h("span",{class:"dim small"},d))));
+ put("mods",H.seats.map(id=>{const s=V.seats.find(x=>x.id===id);return h("button",{class:"mod",onclick:()=>sheet(id)},h("span",{class:"tick"},M[id].short),h("span",{class:"txt small dim"},M[id].idea),h("span",{class:"st"},s.money>0?pc(s.money):state(s),h("span",null,dots(s))))}));
+}
+function sheet(id){
+ const s=V.seats.find(x=>x.id===id),n=J.view.seats.find(x=>x.id===id),m=M[id],t=H.stats[id],d=$("sheet"),df=t.r_in-t.r_out,off=!!J.official;
+ d.replaceChildren(h("div",{class:"dh"},h("span",{class:"tick",id:"sheett"},m.short),h("span",{style:"margin-left:auto;font-weight:700"},s.money>0?`${state(s)} ${pc(s.money)}`:state(s)),h("button",{"aria-label":"ปิด",onclick:()=>d.close()},"×")),
+  h("div",{class:"db"},h("p",{class:"idea"},m.idea),s.members.length>1&&h("p",{class:"dim small"},"หุ้นในกลุ่ม: "+s.members.join(", ")),h("h3",{style:"margin:22px 0 10px"},"สามเสียงของโมเดลนี้"),h("p",{class:"dim small"},off?`วงกลมคือเสียงตอนตัดสิน ${day(V.decision)} ส่วน “ตอนนี้” มาจากราคาปิด ${day(J.view.decision)} ซึ่งจะมีผลรอบหน้า`:`จากราคาปิดวันที่ ${day(J.view.decision)}`),
+   m.votes.map((v,i)=>h("div",{class:"vote"},h("span",{class:"yn"+(s.votes[i].yes?" y":"")},s.votes[i].yes?"ใช่":"ไม่"),h("div",null,h("b",null,v.q),h("ul",{class:"small"},v.checks.map(c=>h("li",null,c))),v.src&&h("p",{class:"dim small"},v.src),h("p",{class:"small"},h("b",null,"ตอนนี้: "),n.votes[i].yes!==s.votes[i].yes&&`เปลี่ยนเป็น “${n.votes[i].yes?"ใช่":"ไม่"}” แล้ว · `,n.votes[i].flip||"–")))),
+   h("p",{style:"border-top:1px solid var(--line);padding-top:16px"},h("b",null,"อะไรจะทำให้เปลี่ยน: "),[n.flip,n.note].filter(Boolean).join(" · ")),
+   h("h3",{style:"margin:22px 0 4px"},"ย้อนหลังต่างกันไหม"),h("div",{class:"nums",style:"grid-template-columns:1fr 1fr"},h("div",null,h("span",{class:"big"},sg(t.r_in)),h("small",null,`เฉลี่ยต่อเดือน ตอนให้เงิน (${t.n_in} เดือน)`)),h("div",null,h("span",{class:"big"},sg(t.r_out)),h("small",null,`ตอนไม่ให้เงิน (${t.n_out} เดือน)`))),
+   h("p",{class:"small"},(Math.abs(df)<.005?"แทบไม่ต่างกัน":df>0?"เดือนที่เลือกทำได้ดีกว่า แต่อาจเป็นโชค":"เดือนที่ไม่เลือกกลับทำได้ดีกว่า ตัวนี้โมเดลยังเลือกจังหวะไม่เก่ง"),h("span",{class:"dim"}," (คำนวณย้อนหลังปี 2016–2026)"))));
+ d.showModal();d.scrollTop=0;
+}
+function past(){
+ const T=H.total;$("pastnote").textContent="นี่คือการคำนวณย้อนหลัง ไม่ใช่เงินจริง หุ้นทั้ง 13 กลุ่มถูกเลือกตอนรู้แล้วว่าตัวไหนรุ่ง และกติกาปรับจากช่วงเวลาเดียวกันนี้ กำไรจึงสวยเกินจริง ให้ดูว่าโมเดลขยับพอร์ตยังไง มากกว่าดูตัวเลขกำไร";
+ put("pastnums",[["โมเดล",T.m,T.fm],["ถือเฉยๆ",T.h,T.fh],["S&P 500",T.s,T.fs]].map(([n,y,f])=>h("div",null,h("b",null,n),h("span",{class:"big"},sg(y,0)),h("small",null,"ต่อปี"),h("small",null,`เคยลงหนักสุด ${sg(f,0)}`))));
+ $("pastread").textContent="ถือเฉยๆ คือถือหุ้น 13 กลุ่มเดียวกันโดยไม่มีโมเดล เทียบแล้วเห็นว่ากำไรส่วนใหญ่มาจากตัวหุ้น สิ่งที่โมเดลช่วยคือทำให้ช่วงแย่เจ็บน้อยลง ส่วนหนึ่งเพราะพักเงินไว้เฉลี่ย "+pc(H.months.reduce((t,m)=>t+m.p,0)/H.months.length,0);
+ $("scrub").max=H.months.length-1;$("scrub").oninput=e=>pick(+e.target.value);$("prev").onclick=()=>pick(cur-1);$("nextm").onclick=()=>pick(cur+1);
+ put("years",h("thead",null,h("tr",null,["ปี","โมเดล","ถือเฉยๆ","S&P 500"].map(x=>h("th",null,x)))),h("tbody",null,H.years.map(y=>h("tr",null,h("td",null,y.y),[y.m,y.h,y.s].map(v=>h("td",{class:tone(v)},sg(v,0)))))));
+ cur=H.months.length-1;grid();pick(cur);
+}
+let mark;
+function grid(){
+ const W=$("grid").clientWidth,n=H.months.length,L=78,rh=W<600?22:26,top=22,rows=[...H.seats,"พัก"],cw=(W-L)/n,mx=.21,ht=top+rows.length*rh+4;$("grid").replaceChildren();
+ const s=sv("svg",{height:ht,viewBox:`0 0 ${W} ${ht}`,role:"img","aria-label":"ตารางว่าแต่ละเดือนให้เงินที่นั่งไหน ใช้แถบเลื่อนด้านล่างเพื่อดูทีละเดือน"},$("grid"));
+ rows.forEach((r,i)=>{const y=top+i*rh;sv("text",{class:"r",x:0,y:y+rh/2+4},s,M[r]?M[r].short:"ที่พักเงิน");sv("rect",{x:L,y:y+1,width:W-L,height:rh-2,fill:"var(--soft)"},s);
+  H.months.forEach((m,k)=>{const v=i<H.seats.length?m.w[i]/mx:m.p;if(v>0)sv("rect",{x:(L+k*cw).toFixed(2),y:y+1,width:(cw+.15).toFixed(2),height:rh-2,fill:i<H.seats.length?"var(--ink)":"var(--ctx)","fill-opacity":(.14+.86*Math.min(1,v)).toFixed(2)},s)})});
+ H.months.forEach((m,k)=>{if(m.d.slice(5,7)==="12"&&k<n-3)sv("text",{x:L+(k+(k?1:0))*cw,y:14},s,W<600?"’"+String(+m.d.slice(2,4)+1):String(+m.d.slice(0,4)+1))});
+ mark=sv("rect",{y:top-3,width:Math.max(cw+3,6),height:rows.length*rh+6,fill:"none",stroke:"var(--go)","stroke-width":2.5,rx:2},s);mark.dataset.l=L;mark.dataset.c=cw;
+ const at=e=>pick(Math.floor((e.clientX-s.getBoundingClientRect().left-L)/cw));s.onpointerdown=e=>{at(e);s.setPointerCapture(e.pointerId)};s.onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)at(e)};
+}
+function pick(k){
+ cur=k=Math.max(0,Math.min(H.months.length-1,k));const m=H.months[k];$("scrub").value=k;$("scrub").setAttribute("aria-valuetext",day(m.d));mark.setAttribute("x",+mark.dataset.l+k*+mark.dataset.c+ +mark.dataset.c/2-Math.max(+mark.dataset.c+3,6)/2);$("prev").disabled=k===0;$("nextm").disabled=k===H.months.length-1;
+ const L=H.seats.map((s,i)=>[s,m.w[i],m.seat[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),top=Math.max(m.p,...L.map(x=>x[1]));
+ put("month",h("div",null,h("h3",null,`ตัดสิน ${day(m.d)}`),h("p",{class:"dim small"},`ซื้อขาย ${day(m.t)} ถือ${m.open?`ถึง ${day(H.end)}`:"จนรอบถัดไป"}`),h("div",{class:"nums"},[["พอร์ตนี้",m.m],["ถือเฉยๆ",m.h],["S&P 500",m.s]].map(([n,v])=>h("div",null,h("b",null,n),h("span",{class:"big "+tone(v)},sg(v)))))),
+  h("div",null,L.map(([s,w,r])=>h("div",{class:"hold"},h("span",{class:"tick"},M[s].short),h("span",{class:"bar",style:`width:${100*w/top}%`}),h("span",{class:"val"},pc(w),r!=null&&h("small",{class:tone(r)},`หุ้น ${sg(r)}`)))),h("div",{class:"hold p"},h("span",{class:"tick"},"พัก"),h("span",{class:"bar",style:`width:${100*m.p/top}%`}),h("span",{class:"val"},pc(m.p)))));
+}
+const LN=[["BESTMODEL","โมเดล","var(--s1)",""],["FIX60","แบบง่าย (หุ้น 60% คงที่)","var(--s2)",""],["SP500","S&P 500","var(--ctx)","5 4"]];
+function line(box){
+ const P=J.paper,W=box.clientWidth,Hh=280,m={l:62,r:10,t:12,b:26},n=P.dates.length,all=LN.flatMap(q=>P[q[0]]);box.replaceChildren();let lo=Math.min(...all),hi=Math.max(...all);const pd=Math.max((hi-lo)*.08,hi*.004);lo-=pd;hi+=pd;
+ const x=i=>m.l+i/(n-1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b),s=sv("svg",{height:Hh,viewBox:`0 0 ${W} ${Hh}`,role:"img",tabindex:0,"aria-label":"มูลค่าพอร์ตกระดาษเทียบแบบง่ายและ S&P 500 ใช้ลูกศรซ้ายขวาเพื่อดูทีละวัน"},box);
+ for(let k=0;k<5;k++){const v=lo+(hi-lo)*k/4;sv("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--line)"},s);sv("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end"},s,usd(v))}
+ sv("text",{x:m.l,y:Hh-6},s,day(P.dates[0]));sv("text",{x:W-m.r,y:Hh-6,"text-anchor":"end"},s,day(P.dates[n-1]));
+ for(const[k,,c,d]of LN)sv("path",{d:P[k].map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":2.5,"stroke-dasharray":d},s);
+ const r=sv("line",{y1:m.t,y2:Hh-m.b,stroke:"var(--ink)"},s),out=h("div",{class:"read","aria-live":"polite"});box.append(out);let c=n-1;
+ const show=i=>{c=Math.max(0,Math.min(n-1,i));r.setAttribute("x1",x(c));r.setAttribute("x2",x(c));out.replaceChildren(h("b",null,day(P.dates[c])),...LN.map(([k,l])=>h("div",null,h("span",null,l),h("b",null,`${usd(P[k][c])} (${sg(P[k][c]/P.start_money-1)})`))))};
+ const mv=e=>{const b=s.getBoundingClientRect();show(Math.round((e.clientX-b.left-m.l)/(W-m.l-m.r)*(n-1)))};s.onpointermove=mv;s.onpointerdown=mv;s.onkeydown=e=>{const q={ArrowLeft:-1,ArrowRight:1}[e.key];if(q){e.preventDefault();show(c+q)}};show(c);
+}
+function real(){
+ const P=J.paper,L=J.log||{rounds:[],score:{}},s=L.score,box=[];charted=[];
+ if(P.dates.length<2){const n=gap(dateIn("Asia/Bangkok"),P.start);box.push(h("div",{class:"empty"},h("span",{class:"big"},n>0?`อีก ${n} วัน`:"เริ่มแล้ว"),h("p",null,`เริ่มนับ ${day(P.start)} จากนั้นหน้านี้จะจดทุกคำตัดสินเอง ว่าซื้อขายอะไร ราคาเท่าไร ได้หรือเสียเท่าไร และเทียบกับการถือแบบง่ายๆ กับ S&P 500`),h("p",{class:"dim small"},"คำตัดสินแต่ละรอบเขียนได้ครั้งเดียว กลับไปแก้ให้ดูดีไม่ได้")))}
+ else{const c=h("div",{class:"chart"});charted.push(c);box.push(h("p",null,`ถ้าทำตามทุกครั้งด้วยเงิน ${usd(P.start_money)} ตั้งแต่ ${day(P.start)} หักค่าซื้อขายแล้ว`),h("div",{class:"lg"},LN.map(([,l,c,d])=>h("span",null,h("i",{style:`border-color:${c};border-top-style:${d?"dashed":"solid"}`}),l))),c)}
+ if(s.done)box.push(h("div",{class:"nums"},h("div",null,h("span",{class:"big"},`${s.won}/${s.done}`),h("small",null,"รอบที่ชนะแบบง่าย")),h("div",null,h("span",{class:"big"},`${s.plus}/${s.done}`),h("small",null,"รอบที่ได้กำไร")),s.picks&&h("div",null,h("span",{class:"big"},`${s.right}/${s.picks}`),h("small",null,"รอบที่เลือกหุ้นถูก"))),h("p",{class:"dim small"},"ผลไม่กี่รอบยังแยกฝีมือจากโชคไม่ได้"));
+ [...L.rounds].reverse().forEach((r,i)=>box.push(h("details",{open:i?null:""},h("summary",null,h("span",null,`รอบ ${r.no} · ${day(r.decision)}${r.late?" (ออกช้า)":""}`),h("span",{style:"margin-left:auto",class:r.end?tone(r.result.BESTMODEL):null},r.end?sg(r.result.BESTMODEL):r.state)),
+  h("p",{class:"dim small"},`ปรับพอร์ต ${day(r.trade)} · ${r.state}`+(r.end?` ถึง ${day(r.end)} · แบบง่าย ${sg(r.result.FIX60)} · S&P 500 ${sg(r.result.SP500)}`:"")),
+  r.assets.map(c=>h("div",{class:"row"},h("span",null,h("b",null,c.asset)," "+c.action,h("br"),h("span",{class:"dim small"},`${pc(c.was)} → ${pc(c.share)}`+(c.ret==null?"":` · ราคา ${c.buy.toFixed(2)} → ${c.last.toFixed(2)}${c.share?"":" หลังขาย"}`))),h("b",{class:c.ret==null?null:tone(c.ret)},c.ret==null?"":sg(c.ret)))),
+  r.end&&r.picked!=null&&r.left!=null&&h("p",{class:"small",style:"padding:12px 0"},`หุ้นที่เลือกเฉลี่ย ${sg(r.picked)} · หุ้นที่ไม่เลือกเฉลี่ย ${sg(r.left)}`))));
+ put("realbox",box);charted.forEach(line);
+}
+function rest(){
+ put("signs",(J.warnings||[]).map(w=>h("div",{class:"row"},h("span",null,w.label,w.text&&h("span",{class:"dim small"}," · "+w.text)),h("b",null,w.kind==="pct"?sg(w.value):w.value.toFixed(1)))));
+ put("fresh",(J.freshness||[]).map(f=>h("div",{class:"row"},h("span",null,f.what),h("b",null,f.value))),(J.stale||[]).map(t=>h("p",{class:"small dim",style:"margin-top:10px"},t)),h("p",{class:"small dim"},"หน้านี้อัปเดตเมื่อ "+new Date(J.generated).toLocaleString("th-TH-u-ca-gregory",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"})+" น."));
+}
+const get=f=>fetch(f,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+Promise.all(["today.json","history.json","models.json"].map(get)).then(([a,b,c])=>{
+ J=a;V=J.official||J.view;H=b;M=c;today();if(J.view){hall();holds();models();past()}else for(const i of["hold","models","past"])$(i).hidden=document.querySelector(`nav a[href="#${i}"]`).hidden=true;real();rest();
+ let w=innerWidth,t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{if(innerWidth!==w){w=innerWidth;if(J.view){grid();pick(cur)}charted.forEach(line)}},150)});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)today()});
+ const links=[...document.querySelectorAll("nav a")],seen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)links.forEach(l=>l.hash==="#"+x.target.id?l.setAttribute("aria-current","true"):l.removeAttribute("aria-current"))}),{rootMargin:"-30% 0px -60% 0px"});links.forEach(l=>seen.observe(document.querySelector(l.hash)));
+ if(location.hash.length>1)document.querySelector(location.hash)?.scrollIntoView();
+}).catch(e=>{$("headline").textContent="โหลดข้อมูลไม่สำเร็จ";put("lead",h("p",null,"ลองเปิดหน้านี้ใหม่อีกครั้ง"));console.error(e)});
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").close()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+model/BESTMODEL/fwd/daily/
+model/BESTMODEL/fwd/_seed/
+model/TODAY/logs/
+model/TODAY/official/.tmp-*
