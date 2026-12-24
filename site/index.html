@@ -94,7 +94,8 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
 .vote{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
 .vote .yn{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px;font-stretch:62.5%}.vote .yn.y{background:var(--ink);color:var(--bg)}
 .vote ul{margin:6px 0;padding-left:1.1em}.vote li{margin:0}
-@media(min-width:900px){.flow{grid-template-columns:repeat(3,1fr);gap:30px 44px}.stage .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}.month{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}dialog{margin:auto;border-radius:18px}h1{font-size:clamp(72px,8.4vw,112px)}.tick{font-size:30px}}
+.fall{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}.fall .t{font-size:30px;text-align:right;line-height:1.1}.fall .b{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr 58px;gap:4px 10px;align-items:center;font-size:14px}.fall .b i{height:12px;border-radius:0 4px 4px 0;background:var(--ink)}.fall .b i.c{background:var(--ctx)}.fall .b span:nth-child(3n){text-align:right;font-weight:700}
+@media(min-width:900px){#falls{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.flow{grid-template-columns:repeat(3,1fr);gap:30px 44px}.stage .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}.month{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}dialog{margin:auto;border-radius:18px}h1{font-size:clamp(72px,8.4vw,112px)}.tick{font-size:30px}}
 @media(max-width:520px){.mod{grid-template-columns:88px 1fr}.mod .txt{grid-column:1/-1;grid-row:2}.mod .st{grid-column:2}.hold{grid-template-columns:74px 1fr auto;gap:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -114,7 +115,7 @@ dialog::backdrop{background:rgb(10 9 5/.62)}dialog[open]{animation:rise .22s eas
  <ol class="flow" id="flow"></ol><h3>โมเดลทั้ง 13 ตัว</h3><p class="dim">แตะเพื่อดูว่าฟังอะไร ตอนนี้โหวตอะไร และย้อนหลังเป็นยังไง</p><div class="mods" id="mods"></div></div></section>
 <section id="past"><div class="in"><h2>ย้อนดูพอร์ตทุกเดือน</h2><p id="pastnote"></p><div class="nums" id="pastnums"></div><p><b>ตัวเลขที่ควรใช้วางแผนคือ 10–18% ต่อปี และลงหนัก 35–45%</b> <span class="dim">(ประเมิน ไม่ใช่คำนวณ)</span></p><p class="dim small" id="pastread"></p>
  <div class="grid" id="grid"></div><div class="step"><button id="prev" aria-label="เดือนก่อนหน้า">‹</button><input type="range" id="scrub" min="0" step="1" aria-label="เลือกเดือน"><button id="nextm" aria-label="เดือนถัดไป">›</button></div>
- <div class="month" id="month" aria-live="polite"></div><details style="margin-top:28px"><summary>ผลรายปี</summary><table id="years"></table></details></div></section>
+ <div class="month" id="month" aria-live="polite"></div><h3 style="margin-top:44px">ตลาดตก โมเดลตกกี่เท่า</h3><p id="fallnote"></p><div id="fallrule"></div><div id="falls"></div><details style="margin-top:28px"><summary>ผลรายปี</summary><table id="years"></table></details></div></section>
 <section id="real"><div class="in"><h2>ผลหลังเริ่มใช้</h2><p class="dim">พอร์ตกระดาษที่เดินไปข้างหน้าจริง ไม่ได้คำนวณย้อนหลัง</p><div id="realbox"></div></div></section>
 <section><div class="in cols"><div><h3>สัญญาณตลาดตอนนี้</h3><p class="dim small">ดูประกอบเท่านั้น ยังไม่มีสัญญาณเตือนวิกฤตตัวไหนผ่านการทดสอบของเรา</p><div id="signs"></div></div>
  <div><h3>ข้อมูลสดแค่ไหน</h3><div id="fresh"></div></div>
@@ -189,7 +190,16 @@ function past(){
  $("pastread").textContent="ถือเฉยๆ คือถือหุ้น 13 กลุ่มเดียวกันโดยไม่มีโมเดล เทียบแล้วเห็นว่ากำไรส่วนใหญ่มาจากตัวหุ้น สิ่งที่โมเดลช่วยคือทำให้ช่วงแย่เจ็บน้อยลง ส่วนหนึ่งเพราะพักเงินไว้เฉลี่ย "+pc(H.months.reduce((t,m)=>t+m.p,0)/H.months.length,0);
  $("scrub").max=H.months.length-1;$("scrub").oninput=e=>pick(+e.target.value);$("prev").onclick=()=>pick(cur-1);$("nextm").onclick=()=>pick(cur+1);
  put("years",h("thead",null,h("tr",null,["ปี","โมเดล","ถือเฉยๆ","S&P 500"].map(x=>h("th",null,x)))),h("tbody",null,H.years.map(y=>h("tr",null,h("td",null,y.y),[y.m,y.h,y.s].map(v=>h("td",{class:tone(v)},sg(v,0)))))));
- cur=H.months.length-1;grid();pick(cur);
+ cur=H.months.length-1;grid();pick(cur);falls();
+}
+const LIMIT=1.5;
+function falls(){
+ const F=[...H.falls].reverse(),x=f=>f.m/f.s,done=F.filter(f=>f.whole),win=done.filter(f=>f.gain>0),mx=Math.max(...F.flatMap(f=>[-f.s,-f.m])),over=F.filter(f=>x(f)>LIMIT);
+ $("fallnote").textContent=`เกณฑ์ของพอร์ตนี้คือ ตอน S&P 500 ตกเกิน 10% ต้องตกไม่เกิน ${LIMIT} เท่าของมัน และวันที่ S&P ฟื้นต้องได้มากกว่ามัน ตั้งแต่ปี 2016 ตลาดตกแบบนี้ ${F.length} ครั้ง โมเดลเกินเกณฑ์ ${over.length} ครั้ง และได้มากกว่าในวันที่ S&P ฟื้น ${win.length} จาก ${done.length} ครั้ง (คำนวณย้อนหลัง)`;
+ const w=H.own[H.own.length-1];put("fallrule",h("p",null,h("b",null,over.some(f=>!f.whole)?"ตอนนี้อยู่ในช่วงเตือน: รอบล่าสุดเกินเกณฑ์ ":"ถ้าเกินเกณฑ์: "),"จะไม่รีบขายตามอารมณ์ แต่ถ้าวันที่ S&P ฟื้นแล้วโมเดลยังไม่ได้มากกว่า หรือเกินเกณฑ์อีกในรอบถัดไป จะเปลี่ยนไปใช้แบบง่าย (หุ้น 60% คงที่) เป็นตัวหลัก"),
+  h("p",{class:"dim small"},`เกณฑ์นี้มองไม่เห็นตอนโมเดลตกเอง ตั้งแต่ปี 2016 โมเดลตกเกิน 15% ${H.own.length} ครั้ง ล่าสุด ${day(w.top)} ถึง ${day(w.low)} โมเดล ${sg(w.m)} ขณะที่ S&P 500 ${sg(w.s)}`));
+ put("falls",F.map(f=>h("div",{class:"fall"},h("div",null,h("b",null,`${TH[+f.top.slice(5,7)-1]} ${f.top.slice(0,4)}`),h("div",{class:"dim small"},!f.whole?"ยังไม่ฟื้นทั้งคู่":f.mw&&f.mw<f.whole?`ฟื้นก่อน S&P ${gap(f.mw,f.whole)} วัน`:`ฟื้นช้ากว่า S&P ${f.mw?gap(f.whole,f.mw)+" วัน":""}`)),h("div",{class:"t big"+(x(f)>LIMIT?" down":"")},x(f).toFixed(2)+" เท่า"),
+  h("div",{class:"b"},h("span",null,"S&P 500"),h("i",{class:"c",style:`width:${-100*f.s/mx}%`}),h("span",null,sg(f.s)),h("span",null,"โมเดล"),h("i",{style:`width:${-100*f.m/mx}%`}),h("span",null,sg(f.m))))));
 }
 let mark;
 function grid(){
@@ -222,6 +232,7 @@ function real(){
  const P=J.paper,L=J.log||{rounds:[],score:{}},s=L.score,box=[];charted=[];
  if(P.dates.length<2){const n=gap(dateIn("Asia/Bangkok"),P.start);box.push(h("div",{class:"empty"},h("span",{class:"big"},n>0?`อีก ${n} วัน`:"เริ่มแล้ว"),h("p",null,`เริ่มนับ ${day(P.start)} จากนั้นหน้านี้จะจดทุกคำตัดสินเอง ว่าซื้อขายอะไร ราคาเท่าไร ได้หรือเสียเท่าไร และเทียบกับการถือแบบง่ายๆ กับ S&P 500`),h("p",{class:"dim small"},"คำตัดสินแต่ละรอบเขียนได้ครั้งเดียว กลับไปแก้ให้ดูดีไม่ได้")))}
  else{const c=h("div",{class:"chart"});charted.push(c);box.push(h("p",null,`ถ้าทำตามทุกครั้งด้วยเงิน ${usd(P.start_money)} ตั้งแต่ ${day(P.start)} หักค่าซื้อขายแล้ว`),h("div",{class:"lg"},LN.map(([,l,c,d])=>h("span",null,h("i",{style:`border-color:${c};border-top-style:${d?"dashed":"solid"}`}),l))),c)}
+ if(P.dates.length>1){const dd=a=>a[a.length-1]/Math.max(...a)-1,m=dd(P.BESTMODEL),b=dd(P.SP500);box.push(h("p",{style:"margin-top:18px"},h("b",null,"ตอนนี้ตกจากจุดสูงสุด: "),`โมเดล ${sg(m)} · S&P 500 ${sg(b)}`,b<=-.05&&h("b",{class:m/b>LIMIT?"down":null},` · ${(m/b).toFixed(2)} เท่า ${m/b>LIMIT?"เกินเกณฑ์":"ยังอยู่ในเกณฑ์"} ${LIMIT} เท่า`)))}
  if(s.done)box.push(h("div",{class:"nums"},h("div",null,h("span",{class:"big"},`${s.won}/${s.done}`),h("small",null,"รอบที่ชนะแบบง่าย")),h("div",null,h("span",{class:"big"},`${s.plus}/${s.done}`),h("small",null,"รอบที่ได้กำไร")),s.picks&&h("div",null,h("span",{class:"big"},`${s.right}/${s.picks}`),h("small",null,"รอบที่เลือกหุ้นถูก"))),h("p",{class:"dim small"},"ผลไม่กี่รอบยังแยกฝีมือจากโชคไม่ได้"));
  [...L.rounds].reverse().forEach((r,i)=>box.push(h("details",{open:i?null:""},h("summary",null,h("span",null,`รอบ ${r.no} · ${day(r.decision)}${r.late?" (ออกช้า)":""}`),h("span",{style:"margin-left:auto",class:r.end?tone(r.result.BESTMODEL):null},r.end?sg(r.result.BESTMODEL):r.state)),
   h("p",{class:"dim small"},`ปรับพอร์ต ${day(r.trade)} · ${r.state}`+(r.end?` ถึง ${day(r.end)} · แบบง่าย ${sg(r.result.FIX60)} · S&P 500 ${sg(r.result.SP500)}`:"")),
