@@ -156,6 +156,8 @@ def flip_text(raw, text):
         m = re.search(r"(\d+) of (\d+) forms true, (\d+) must turn (false|true)", text)
         if m:
             k, n, need, way = m.groups()
+            if n == "0" and raw.startswith("A "):                                           # early in a month: the figure is not out yet
+                return "ยอดขายรายเดือนล่าสุดจากไต้หวันยังไม่ออก (ราววันที่ 10) ระหว่างนี้ต้องได้ 'ใช่' ทั้ง 2 เสียงที่เหลือ"
             out.append(f"เกณฑ์ย่อยผ่าน {k} จาก {n} ข้อ ถ้า{'ไม่ผ่าน' if way == 'false' else 'ผ่าน'}เพิ่มอีก {need} ข้อ เสียงนี้จะเปลี่ยน")
         if "price move" in text:
             out.append(price_move(text))
@@ -305,11 +307,8 @@ def cost(a):
 
 
 def fix60(seats):
-    S = [s for s in seats["seats"] if s["members"]]
-    w = {}
-    for s in S:
-        for q in s["members"]:
-            w[q] = w.get(q, 0) + .6 / len(S) / len(s["members"])
+    """60% in the 12 seats in equal parts (no TSLA), 40% parked"""
+    w = {q: .6 * x for q, x in held12(seats).items()}
     for q in PARK:
         w[q] = w.get(q, 0) + .4 / 3
     return w
@@ -338,11 +337,10 @@ def paper_record(official, data, asof):
         return empty
     plan_of = lambda old: {trade_day(official, d): {h["asset"]: h["share"] for h in book_from(official / str(d), old)["holdings"]} for d in offs}
     read = lambda d, f: json.loads((official / str(d) / f).read_text())
-    s13 = {d: read(d, "seats.json") for d in offs}                                   # FIX60 stays on the 13 seats
-    s12 = {d: read(d, "seats12.json") if (official / str(d) / "seats12.json").exists() else s13[d] for d in offs}
+    s12 = {d: read(d, "seats12.json" if (official / str(d) / "seats12.json").exists() else "seats.json") for d in offs}
     # FIX60 and the 12 just held are reset at the first close after EVERY month end, with the members of the latest official decision
     monthly = lambda rule, seats: {max(t0, next_session(m)): rule(seats[max(d for d in offs if d <= m)]) for m in month_ends(offs[0], asof)}
-    plans = dict(BEST12=plan_of(False), BESTMODEL=plan_of(True), HELD12=monthly(held12, s12), FIX60=monthly(fix60, s13), SP500={t0: {"SPY": 1.0}})
+    plans = dict(BEST12=plan_of(False), BESTMODEL=plan_of(True), HELD12=monthly(held12, s12), FIX60=monthly(fix60, s12), SP500={t0: {"SPY": 1.0}})
     assets = sorted({a for p in plans.values() for w in p.values() for a in w})
     px, filled = {}, []
     for a in assets:
@@ -453,6 +451,7 @@ def store_official(run, official, asof, now=None, incomplete=()):
 def build_json(old, run, data, official, asof, problems, now, new_view=True):
     """old: the last today.json (or None). new_view False = keep its view (failed run, or an older --asof)."""
     J = dict(old or {})
+    J.pop("logged", None)
     if new_view:
         view = book_from(run)
         J.update(asof=str(asof), view=view, warnings=[w for w in warnings_of(data, run, view["book"], asof) if math.isfinite(w["value"])])
@@ -487,9 +486,18 @@ def build_json(old, run, data, official, asof, problems, now, new_view=True):
     J["first_decision"], J["first_trade"] = str(FIRST), str(next_session(FIRST))
     try:
         J["paper"] = paper_record(official, data, last) if last else paper_record(official, None, FIRST)
+        if new_view and last:                                                  # the stop rule, on the same prices
+            import stop                                                       # here, not above: stop.py imports this file
+            wait = any((now.date() - dt.date.fromisoformat(m)).days <= 14 for m in J["missed"])      # update.py still fills these in
+            J["stop"] = stop.update(official, data, J["paper"], last, now, write=not wait, seen=(J.get("stop") or {}).get("pending")) or J.get("stop")
     except Exception as e:
-        problems.append(f"คำนวณผลพอร์ตกระดาษไม่ได้: {plain(e)}")
+        problems.append(f"คำนวณผลพอร์ตกระดาษหรือกติกาหยุดไม่ได้: {plain(e)}")
         J.setdefault("paper", paper_record(official, None, FIRST))
+    try:
+        import stop
+        stop.main_book(J, official)
+    except Exception as e:                                                     # the stop rule must never hide the model's decision
+        problems.append(f"กติกาเปลี่ยนตัวหลักใช้ไม่ได้ในรอบนี้ รายการที่เห็นเป็นของโมเดลเดิม: {plain(e)}")
     if now.astimezone(NY).year >= LAST_TABLE_YEAR:
         problems.append("ตารางวันหยุดตลาดสิ้นสุดปี 2028 ต้องเพิ่มปีถัดไป")
     J["problems"] = problems

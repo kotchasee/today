@@ -35,6 +35,8 @@ def readme(J, now):
     if soon and say.startswith("ไม่ต้องทำอะไร"):
         say = f"ยังไม่ต้องทำอะไร ปรับพอร์ตวันที่ {day(o['trade'])}"
     p(f"# {day(local.date())}: {say}\n"); p(f"เขียนเมื่อ **{day(local.date())} {local:%H:%M} น.** (เวลาไทย) · ข้อมูลถึงปิดตลาดสหรัฐ **{day(J['asof'])}**  "); p(f"ตัดสินรอบหน้า **{day(nx['decision'])}** · ปรับพอร์ต **{day(nx['trade'])}** · ยังเป็นพอร์ตกระดาษ ไม่ใช่เงินจริง\n"); p("> ถ้าวันที่เขียนข้างบนเก่ากว่า 4 วัน แปลว่าระบบหยุด อย่าใช้ตัวเลขในหน้านี้\n")
+    if (J.get("stop") or {}).get("top"):
+        p(f"**{J['stop']['top']}**\n")
     for x in J["problems"]:
         p(f"> **มีปัญหา:** {esc(x)}\n")
     if o and (act or soon):
@@ -89,7 +91,9 @@ def main():
         J = load(); bad = (J or {}).get("problems", ["no page"]); print("\n".join(bad) or "ok"); return 1 if bad else 0
     now = dt.datetime.now(D.UTC); J = load(); code = 0
     fresh = J and J.get("asof") == str(D.last_session_calendar(now)) and not J["problems"] and not J.get("incomplete") and not J.get("missed")
-    if J and J["problems"] and not A.text_only:                             # the last run failed: download everything again
+    pending = bool(((J or {}).get("stop") or {}).get("pending"))               # a change of the main book waits for a second download
+    fresh = fresh and not pending
+    if J and (J["problems"] or pending) and not A.text_only:                  # the last run failed, or must be confirmed: download everything again
         (R / "model/BESTMODEL/fwd/daily/data/status.json").unlink(missing_ok=True)
     if A.asof:
         code = run("--asof", A.asof)

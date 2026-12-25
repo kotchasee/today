@@ -6,6 +6,9 @@ Decided 2026-12-24. The owner took TSLA out; the rest is what the recipe itself 
 4. No halving in a correction, no size-up, no chip cap. The rest: GLD, XLP, XLU in equal parts.
 5. Vote shares and forecast are rounded to 9 decimals; ties go by the order of the seats above.
 6. Month-end close decides, next close trades. An official decision is written once and never changed.
+7. **How long these settings last** (director, 25 December 2026; changes DECISIONS_005, which gave no end date). The record shown for 2016-25 (31.7% a year / -27) chose votes and money rules anew every December; so must the live book. The decision of 31 December 2026 runs on the settings locked on data to 31 December 2025. From the decision of 29 January 2027 the unchanged recipe (DIRECTOR/J_WEIGHTS/code/notsla.py), trained to 31 December 2026, takes over WHATEVER it looks like, on one condition: the same program first reproduces LOCK_2025 exactly. If it does not, the old settings stay and the page says so. The same each January.
+8. **Stop rule** (DECISIONS_001 point 1, unchanged, nobody softens it). In an S&P 500 fall of 10% or more the book may fall at most 1.5 times as deep, and must be ahead of the S&P on the day the S&P is whole again. It is on warning in the fall that began on 6 October 2026: deepest -22.9% against -11.6 (1.97 times); on 21 December -15.5 against -5.8. If it is not ahead on the day the S&P is whole, or breaks the limit in the next fall too, FIX60 becomes the main paper book that day. No emergency selling before.
+9. **FIX60** = 60% in the same 12 seats in equal parts, 40% GLD, XLP, XLU, reset at the first close after each month end (without Tesla from the first official decision on, order 19).
 Logged beside it: the old BESTMODEL (rules below), the 12 just held in equal parts, FIX60, S&P 500.
 Label: "falls less: well supported; earns more: may be luck". Planning (judgement): 10-18% a year, falls of 35-45%.
 Code: BESTMODEL/fwd/engine12.py.

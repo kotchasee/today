@@ -90,7 +90,7 @@ def driver_lines(key, sign, kind):
     return float(np.mean(votes)), f"{UNIT.get(key, key)} now {x.iloc[-1]:.2f}: " + "; ".join(out)
 
 def vote_tech(t):
-    w = Wt.xs(t, level="stock").loc[d]; letters = "ABC" if pd.notna(w.A) else "BCD"; rows = []
+    w = Wt.xs(t, level="stock"); letters = "ABC" if w.A.notna().any() else "BCD"; w = w.loc[d]; rows = []          # as RACE/code/compare.py: A missing today (early in a month) leaves B and C, both needed
     label = dict(A="own data (Taiwan revenue)", B="company reports", C="price trend", D="market")
     for L in letters:
         val = float(w[L]) if pd.notna(w[L]) else np.nan
