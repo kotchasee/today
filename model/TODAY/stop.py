@@ -5,7 +5,7 @@ Levels are 1 on 6 October 2026 (the S&P's high): stop_base.json up to 21 Decembe
 from the first official trade day on, the paper record. The verdicts are kept in official/stop.json: added to, never changed.
 A verdict is written only when a second download, at least 20 minutes later, gives the same one (one false close must not change the main
 book for ever). Correction by hand: set "cancelled": "why" in that entry; it stays in the file as a trace and the day gives no verdict."""
-import json, os, datetime as dt
+import json, math, os, datetime as dt
 from pathlib import Path
 import daily as D
 
@@ -86,8 +86,10 @@ def walk(L, stored, dead=()):
                         book_deep=round(deep_b, 6), ratio=round(deep_b / deep_s, 4) if deep_s < 0 else None))
 
     for d, x in L[1:]:
+        if str(d) in dead:                                                     # a day cancelled by hand: its close counts for nothing
+            continue
         s, b = x["SPY"] / peak["SPY"] - 1, x["BEST12"] / peak["BEST12"] - 1
-        whole = s >= -1e-9
+        whole = s >= -1e-9 or d in known and known[d]["kind"] != "again"         # a stored recovery stays one, though old closes are revised
         if not whole:
             deep_s, deep_b = min(deep_s, s), min(deep_b, b)
         over = deep_s <= FALL and deep_b / deep_s > LIMIT
@@ -101,8 +103,6 @@ def walk(L, stored, dead=()):
                 kind, remembered = None, False
         elif whole and deep_s <= FALL and b <= s + 1e-9:                       # not too deep, but behind: a first breach
             remembered = True
-        if str(d) in dead:
-            kind = None
         if d in known:
             kind = known[d]["kind"]
         elif kind and (d <= last or main == "FIX60"):
@@ -170,20 +170,21 @@ def agreed(e, seen, now):
 
 
 def update(official, data, paper, asof, now, write=True, seen=None):
-    """J["stop"]; None when there is a verdict that may not be written yet (a month end is missing), so the last view stays.
+    """J["stop"]; a verdict that may not be written yet (a month end is missing, or no second download) waits as "pending".
     seen: "pending" of the last J["stop"], the verdicts that wait for a second download; "any" = do not wait"""
     if asof < day(json.loads(BASE.read_text())["dates"][0]):
         return None
     L, stored, dead = levels(official, data, paper, asof), events(official), {e["day"] for e in filed(official) if e.get("cancelled")}
+    if not all(math.isfinite(v) for _, x in L for v in x.values()):
+        raise ValueError("a level of the stop rule is not a number")
     p, new = walk(L, stored, dead)
-    if new and not write:
-        return None
-    if new and seen != "any" and not agreed(new[0], seen, now):
+    if new and (not write or seen != "any" and not all(agreed(e, seen, now) for e in new)):
         p, _ = walk([x for x in L if str(x[0]) < new[0]["day"]], stored, dead)      # as it stood on the day before
         p["text"], p["top"] = words(p, stored)
-        first = next((x["seen"] for x in seen or [] if x["day"] == new[0]["day"] and x["kind"] == new[0]["kind"]), now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        p["pending"] = [dict(day=new[0]["day"], kind=new[0]["kind"], seen=first)]
-        p["text"] += f" · ราคาปิด {D.thai_day(new[0]['day'])} เข้าเงื่อนไขแล้ว กำลังดึงราคาอีกรอบเพื่อยืนยันก่อนตัดสิน"
+        first = lambda e: next((x["seen"] for x in seen or [] if seen != "any" and (x["day"], x["kind"]) == (e["day"], e["kind"])), now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        p["pending"] = [dict(day=e["day"], kind=e["kind"], seen=first(e)) for e in new]
+        what = "S&P 500 กลับถึงจุดเดิมและพอร์ตนำอยู่ การเตือนกำลังจะจบ" if new[0]["kind"] == "ahead" else "เข้าเงื่อนไขเปลี่ยนตัวหลักแล้ว"
+        p["text"] = f"ราคาปิด {D.thai_day(new[0]['day'])}: {what} กำลังดึงราคาอีกรอบเพื่อยืนยันก่อนตัดสิน"
         return {k: round(v, 6) if isinstance(v, float) else v for k, v in p.items()}
     if new:
         for e in new:
