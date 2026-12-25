@@ -176,7 +176,10 @@ def t3_extend(s, o):
     zone = o["meta"]["exchangeTimezoneName"]; q = o["indicators"]["quote"][0]["close"]; adj = o["indicators"].get("adjclose", [{}])[0].get("adjclose", q)
     z = pd.DataFrame(dict(date=pd.to_datetime(o["timestamp"], unit="s", utc=True).tz_convert(zone).strftime("%Y-%m-%d"), close=q, adjclose=adj)).dropna(subset=["close"]).drop_duplicates("date", keep="last")
     f, key = (D / "t3/prices.csv", "ticker") if s in ("MU", "SPY") else (D / "t3/context_market_close.csv", "symbol") if s in C.CTX else (D / "t3/memory_peer_close.csv", "symbol")
-    old = pd.read_csv(f, low_memory=False); frozen = pd.read_csv(C.T3D / f.name, usecols=["date", key]); last = frozen[frozen[key] == s].date.max()
+    old = pd.read_csv(f, low_memory=False); last = C.T3_LAST[s]
+    if not (old[key] == s).any():                                          # no history kept: the whole series as it is given today
+        z[key] = s; pd.concat([old, z[[c for c in z.columns if c in old.columns]]], ignore_index=True).to_csv(f, index=False)
+        log("REBUILT", s, "history of the MU-model file taken anew from", z.date.min()); return "history rebuilt"
     old = old[~((old[key] == s) & (old.date > last))]; g = old[(old[key] == s)].sort_values("date")      # the part after the frozen file is always rebuilt
     over = z[z.date.isin(g.date)].tail(20).set_index("date"); col = "adjclose" if "adjclose" in old.columns else "close"
     ratio = (g.set_index("date").loc[over.index, col] / over[col]).astype(float)
@@ -328,7 +331,7 @@ def mortgage():
             assert len(x) > 2000
         except Exception as e:
             log("mortgage source unreadable", url.split("/")[2], repr(e)[:80]); continue
-        add = x[x.date > old.date.max()]; new = pd.concat([old, add], ignore_index=True); new.to_csv(f, index=False); mark(k, True, url.split("/")[2], new.date.max()); return
+        add = x[x.date > old.date.max()] if len(old) else x; new = pd.concat([old, add], ignore_index=True); new.to_csv(f, index=False); mark(k, True, url.split("/")[2], new.date.max()); return
     log("STALE mortgage rate -> last value kept", old.date.max()); mark(k, False, "both sources failed", old.date.max())
 
 

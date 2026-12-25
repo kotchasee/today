@@ -19,6 +19,8 @@ EIA = dict(EIA_spot_WTI=("RWTCd", "CL_F", 1.0), EIA_spot_NYH_gasoline=("EER_EPMR
 CTX = ["^SOX", "^TNX", "^VIX", "DX-Y.NYB", "HG=F", "005930.KS", "2344.TW", "KRW=X"]      # MU vote 3 (M5)
 PEERS = ["000660.KS", "^KS11", "2408.TW", "^TWII"]
 T3SYMS = ["MU", "SPY"] + CTX + PEERS
+T3_LAST = {'MU': '2026-12-02', 'SPY': '2026-12-02', '^SOX': '2026-12-04', '^TNX': '2026-12-04', '^VIX': '2026-12-04', 'DX-Y.NYB': '2026-12-04', 'HG=F': '2026-12-04', '005930.KS': '2026-12-04', '2344.TW': '2026-12-04', 'KRW=X': '2026-12-04', '000660.KS': '2026-12-04', '^KS11': '2026-12-04', '2408.TW': '2026-12-04', '^TWII': '2026-12-04'}   # last day of the frozen MU-model history of each series (days only)
+T3_FILES = {"prices.csv": "ticker,date,close,adjclose", "context_market_close.csv": "date,close,adjclose,symbol", "memory_peer_close.csv": "date,close,symbol"}
 
 
 def name(s):
@@ -31,7 +33,7 @@ def seed(dest):
     for d in ("px", "fund", "t3"):
         (dest / d).mkdir(parents=True, exist_ok=True)
     def cp(a, b):
-        if not b.exists():
+        if not b.exists() and a.exists():                             # raw prices and the mortgage rate are not in the public copy: fetch.py keeps them in its data folder
             shutil.copy(a, b)
     for f in (WORK / "STABLE/exam/px").glob("*.pkl"):
         cp(f, dest / "px" / f.name)
@@ -44,4 +46,7 @@ def seed(dest):
         cp(WORK / "STABLE/exam" / n, dest / n)
     for f in T3D.glob("*.csv"):
         cp(f, dest / "t3" / f.name)
+    for n, head in list({"t3/" + k: v for k, v in T3_FILES.items()}.items()) + [("mortgage30.csv", "date,rate")]:
+        if not (dest / n).exists():                                   # nothing kept: an empty file, which fetch.py fills with the whole history
+            (dest / n).write_text(head + "\n")
     return dest

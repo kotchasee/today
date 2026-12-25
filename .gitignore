@@ -4,3 +4,9 @@ model/BESTMODEL/fwd/daily/
 model/BESTMODEL/fwd/_seed/
 model/TODAY/logs/
 model/TODAY/official/.tmp-*
+# raw prices and rates of other companies are not published here; the program downloads them into fwd/daily/data
+model/ENGINE/build/t3copy/data/prices.csv
+model/ENGINE/build/t3copy/data/context_market_close.csv
+model/ENGINE/build/t3copy/data/memory_peer_close.csv
+model/SMARTALLOC/raw/
+model/STABLE/exam/mortgage30.csv
