@@ -238,8 +238,7 @@ def sec():
         mark(k, True, "", pd.Timestamp(last).date())
 
 
-# ---------------- Taiwan monthly revenue (official MOPS summary pages) ----------------
-ROW = re.compile(r"<td align=center>\s*(\d{4})\s*</td>\s*<td align=left>[^<]*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>\s*<td[^>]*>\s*[^<]*?\s*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>", re.I)
+# ---------------- Taiwan monthly revenue (open government data) ----------------
 NAMES = {"2408": "Nanya", "2344": "Winbond", "2337": "Macronix", "2451": "Transcend", "3260": "ADATA", "8299": "Phison"}
 
 
@@ -248,22 +247,19 @@ def num(v):
     return float(v) if re.fullmatch(r"-?\d+(\.\d+)?", v) else np.nan
 
 
+OPEN = ("https://openapi.twse.com.tw/v1/opendata/t187ap05_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O")   # Taiwan's open government data (licence version 1)
+
+
 def mops_page(month):
-    """{firm: (revenue, same month a year before)} from the listed (sii) and OTC pages of one month; None if refused."""
-    out = {}
-    for mk in ("sii", "otc"):
-        got = False
-        for suf in ("_0.html", ".html"):
-            b, code = get(f"https://mopsov.twse.com.tw/nas/t21/{mk}/t21sc03_{month.year - 1911}_{month.month}{suf}", "research-project", 60)
-            time.sleep(3)
-            if b is not None and len(b) > 5000:
-                for m in ROW.finditer(b.decode("big5", errors="replace")):
-                    out.setdefault(m.group(1), (num(m.group(2)), num(m.group(3))))
-                got = True; break
-            if code != 404:
-                return None
-        if not got:
+    """{firm: (revenue, same month a year before)} from the two open-data lists, which hold the newest month only; None if refused or another month."""
+    out, want = {}, f"{month.year - 1911}{month.month:02d}"
+    for url in OPEN:
+        b, code = get(url, "research-project", 100); time.sleep(3)
+        rows = json.loads(b) if b is not None else []
+        if not rows or {r["資料年月"] for r in rows} != {want}:
             return None
+        for r in rows:
+            out[r["公司代號"]] = (num(r["營業收入-當月營收"]), num(r["營業收入-去年當月營收"]))
     return out
 
 
@@ -315,25 +311,10 @@ def eia():
 
 
 def mortgage():
-    k = "mortgage"
-    if done(k):
-        return
-    f = D / "mortgage30.csv"; old = pd.read_csv(f)
-    for url, kind in (("https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx", "xlsx"), ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US", "csv")):
-        b, code = get(url, "research-project", 60); time.sleep(2.5)
-        if b is None:
-            log("mortgage source refused", url.split("/")[2], code); continue
-        try:
-            if kind == "csv":
-                x = pd.read_csv(io.BytesIO(b)); x.columns = ["date", "rate"]; x["date"] = pd.to_datetime(x.date, format="%Y-%m-%d")
-            else:
-                v = pd.read_excel(io.BytesIO(b), sheet_name="Full History", header=None); x = pd.DataFrame(dict(date=pd.to_datetime(v.iloc[:, 0], errors="coerce"), rate=pd.to_numeric(v.iloc[:, 1], errors="coerce")))
-            x = x.dropna(); x["rate"] = pd.to_numeric(x.rate, errors="coerce"); x["date"] = pd.to_datetime(x.date).dt.strftime("%Y-%m-%d"); x = x.dropna()
-            assert len(x) > 2000
-        except Exception as e:
-            log("mortgage source unreadable", url.split("/")[2], repr(e)[:80]); continue
-        add = x[x.date > old.date.max()]; new = pd.concat([old, add], ignore_index=True); new.to_csv(f, index=False); mark(k, True, url.split("/")[2], new.date.max()); return
-    log("STALE mortgage rate -> last value kept", old.date.max()); mark(k, False, "both sources failed", old.date.max())
+    """No download: Freddie Mac's terms (11 September 2026) bar automated means without written permission, and its copies fall under them.
+    The last value on file is kept and its age is shown; a new value may only be entered by hand (a line date,rate at the end of the file)."""
+    f = D / "mortgage30.csv"; last = str(pd.read_csv(f).date.max())
+    log("mortgage rate: not downloaded (terms of the source), last value kept", last); mark("mortgage", (ASOF - pd.Timestamp(last)).days <= 9, "no automatic download", last)
 
 
 if __name__ == "__main__":
