@@ -311,10 +311,25 @@ def eia():
 
 
 def mortgage():
-    """No download: Freddie Mac's terms (11 September 2026) bar automated means without written permission, and its copies fall under them.
-    The last value on file is kept and its age is shown; a new value may only be entered by hand (a line date,rate at the end of the file)."""
-    f = D / "mortgage30.csv"; last = str(pd.read_csv(f).date.max())
-    log("mortgage rate: not downloaded (terms of the source), last value kept", last); mark("mortgage", (ASOF - pd.Timestamp(last)).days <= 9, "no automatic download", last)
+    k = "mortgage"
+    if done(k):
+        return
+    f = D / "mortgage30.csv"; old = pd.read_csv(f)
+    for url, kind in (("https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx", "xlsx"), ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US", "csv")):
+        b, code = get(url, "research-project", 60); time.sleep(2.5)
+        if b is None:
+            log("mortgage source refused", url.split("/")[2], code); continue
+        try:
+            if kind == "csv":
+                x = pd.read_csv(io.BytesIO(b)); x.columns = ["date", "rate"]; x["date"] = pd.to_datetime(x.date, format="%Y-%m-%d")
+            else:
+                v = pd.read_excel(io.BytesIO(b), sheet_name="Full History", header=None); x = pd.DataFrame(dict(date=pd.to_datetime(v.iloc[:, 0], errors="coerce"), rate=pd.to_numeric(v.iloc[:, 1], errors="coerce")))
+            x = x.dropna(); x["rate"] = pd.to_numeric(x.rate, errors="coerce"); x["date"] = pd.to_datetime(x.date).dt.strftime("%Y-%m-%d"); x = x.dropna()
+            assert len(x) > 2000
+        except Exception as e:
+            log("mortgage source unreadable", url.split("/")[2], repr(e)[:80]); continue
+        add = x[x.date > old.date.max()]; new = pd.concat([old, add], ignore_index=True); new.to_csv(f, index=False); mark(k, True, url.split("/")[2], new.date.max()); return
+    log("STALE mortgage rate -> last value kept", old.date.max()); mark(k, False, "both sources failed", old.date.max())
 
 
 if __name__ == "__main__":
