@@ -525,8 +525,10 @@
   "SP500": [],
   "filled": []
  },
- "problems": [],
- "generated": "2026-12-24T09:48:18Z",
+ "problems": [
+  "อัปเดตไม่สำเร็จ: ดึงราคาไม่ครบ: AA, AMD, APTV, AVGO, BWA, CCL, DHI, F หน้านี้แสดงข้อมูลชุดสุดท้ายที่ใช้ได้"
+ ],
+ "generated": "2026-12-25T01:19:32Z",
  "missed": [],
  "incomplete": []
 }
