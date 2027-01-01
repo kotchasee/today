@@ -1,0 +1,538 @@
+{
+ "decision": "2026-12-31",
+ "previous": "2026-11-30",
+ "mark": "",
+ "seats": [
+  {
+   "seat": "MU",
+   "has_data": true,
+   "in": false,
+   "m12": 1.326015,
+   "m1": -0.07028,
+   "size": "out",
+   "forecast": 0.076583,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "MU"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "Nanya revenue",
+     "yes": false,
+     "value": null,
+     "distance": "acceleration -0.261, needs >= +0.069; changes only with the next revenue release"
+    },
+    {
+     "name": "chip trend",
+     "yes": false,
+     "value": null,
+     "distance": "all three needed: MU 680 vs 63 sessions ago 1097 (no, +61.3%); SOX 9340 vs 210-day line, flips near 10962 (no, +17.4%); SK hynix 1124000 vs 1776000 (no, +58.0%)"
+    },
+    {
+     "name": "M5 (4 models)",
+     "yes": false,
+     "value": null,
+     "distance": "score -1.844, needs > 0 (live; live -1.844, frozen at 2025 -1.848)"
+    }
+   ]
+  },
+  {
+   "seat": "NVDA",
+   "has_data": true,
+   "in": true,
+   "m12": -0.278119,
+   "m1": -0.137898,
+   "size": "full",
+   "forecast": 0.05293,
+   "rank": 5,
+   "ranked": 6,
+   "mult": 0.4,
+   "money": 0.030769,
+   "members": [
+    "NVDA"
+   ],
+   "held": {
+    "NVDA": 0.030769
+   },
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": true,
+     "value": 0.5,
+     "distance": "3 of 6 forms true, 1 must turn false to switch off; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-12-09)"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.0,
+     "distance": "0 of 3 forms true, 2 must turn true to switch on; price move that flips it: no price move within -60%..+80% flips it"
+    }
+   ]
+  },
+  {
+   "seat": "AMD",
+   "has_data": true,
+   "in": true,
+   "m12": 1.165738,
+   "m1": 0.005758,
+   "size": "full",
+   "forecast": 0.091813,
+   "rank": 1,
+   "ranked": 6,
+   "mult": 2.0,
+   "money": 0.153846,
+   "members": [
+    "AMD"
+   ],
+   "held": {
+    "AMD": 0.153846
+   },
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "4 of 6 forms true, 2 must turn false to switch off; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-11-04)"
+    },
+    {
+     "name": "C price trend",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off; price move that flips it: -1.5%"
+    }
+   ]
+  },
+  {
+   "seat": "AVGO",
+   "has_data": true,
+   "in": true,
+   "m12": 0.113905,
+   "m1": 0.133691,
+   "size": "full",
+   "forecast": 0.067583,
+   "rank": 2,
+   "ranked": 6,
+   "mult": 1.6,
+   "money": 0.123077,
+   "members": [
+    "AVGO"
+   ],
+   "held": {
+    "AVGO": 0.123077
+   },
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": true,
+     "value": 0.833333,
+     "distance": "5 of 6 forms true, 3 must turn false to switch off; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-12-16)"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; price move that flips it: no price move within -60%..+80% flips it"
+    }
+   ]
+  },
+  {
+   "seat": "LRCX",
+   "has_data": true,
+   "in": true,
+   "m12": -0.004045,
+   "m1": -0.166917,
+   "size": "full",
+   "forecast": 0.065137,
+   "rank": 3,
+   "ranked": 6,
+   "mult": 1.2,
+   "money": 0.092308,
+   "members": [
+    "LRCX"
+   ],
+   "held": {
+    "LRCX": 0.092308
+   },
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": true,
+     "value": 0.5,
+     "distance": "3 of 6 forms true, 1 must turn false to switch off; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 1.0,
+     "distance": "3 of 3 forms true, 2 must turn false to switch off; changes only with a new filing (last filed 2026-10-22)"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +66.5%"
+    }
+   ]
+  },
+  {
+   "seat": "STX",
+   "has_data": true,
+   "in": false,
+   "m12": 1.15176,
+   "m1": 0.011884,
+   "size": "out",
+   "forecast": 0.098855,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "STX"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 1.0,
+     "distance": "3 of 3 forms true, 2 must turn false to switch off; changes only with a new filing (last filed 2026-10-29)"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +24.5%"
+    }
+   ]
+  },
+  {
+   "seat": "TSLA",
+   "has_data": true,
+   "in": false,
+   "m12": -0.141804,
+   "m1": -0.081209,
+   "size": "out",
+   "forecast": 0.048538,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "TSLA"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (Taiwan revenue)",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; changes only with the next monthly revenue (about the 10th)"
+    },
+    {
+     "name": "B company reports",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; changes only with a new filing (last filed 2026-10-22)"
+    },
+    {
+     "name": "C price trend",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off; price move that flips it: -1.5%"
+    }
+   ]
+  },
+  {
+   "seat": "NFLX",
+   "has_data": true,
+   "in": false,
+   "m12": -0.335253,
+   "m1": 0.021632,
+   "size": "out",
+   "forecast": 0.000409,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "NFLX"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "B company reports",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "1 of 3 forms true, 1 must turn true to switch on; changes only with a new filing (last filed 2026-10-21)"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.0,
+     "distance": "0 of 3 forms true, 2 must turn true to switch on; price move that flips it: +24.0%"
+    },
+    {
+     "name": "D market",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "2 of 3 forms true, 1 must turn false to switch off (S&P 500 10m average, sector 10m average, VIX against its 12m average)"
+    }
+   ]
+  },
+  {
+   "seat": "FCX",
+   "has_data": true,
+   "in": false,
+   "m12": -0.129299,
+   "m1": 0.002949,
+   "size": "out",
+   "forecast": 0.037516,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "FCX",
+    "AA"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (driver)",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "copper future now 6.03: 3m yes (flips at 5.96, -1.1%); 6m no (flips at 6.30, +4.6%); 12m no (flips at 6.13, +1.8%)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.75,
+     "distance": "share of positive figures, needs 0.50: FCX 1.00, AA 0.50; changes only with new filings"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.166667,
+     "distance": "members' average, needs 0.50; same price move in all members that flips it: +49.5%"
+    }
+   ]
+  },
+  {
+   "seat": "VLO",
+   "has_data": true,
+   "in": true,
+   "m12": 1.257228,
+   "m1": 0.037303,
+   "size": "full",
+   "forecast": 0.053969,
+   "rank": 4,
+   "ranked": 6,
+   "mult": 0.8,
+   "money": 0.061538,
+   "members": [
+    "VLO",
+    "MPC",
+    "PSX"
+   ],
+   "held": {
+    "VLO": 0.020513,
+    "MPC": 0.020513,
+    "PSX": 0.020513
+   },
+   "votes": [
+    {
+     "name": "A own data (driver)",
+     "yes": true,
+     "value": 1.0,
+     "distance": "3-2-1 crack spread now 31.01: 3m yes (flips at 36.39, +17.3%); 6m yes (flips at 54.78, +76.6%); 12m yes (flips at 48.21, +55.5%)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.777778,
+     "distance": "share of positive figures, needs 0.50: VLO 0.67, MPC 1.00, PSX 0.67; changes only with new filings"
+    },
+    {
+     "name": "C price trend",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "members' average, needs 0.50; same price move in all members that flips it: -18.0%"
+    }
+   ]
+  },
+  {
+   "seat": "DHI",
+   "has_data": true,
+   "in": false,
+   "m12": -0.257926,
+   "m1": -0.182667,
+   "size": "out",
+   "forecast": -0.030317,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "DHI",
+    "LEN",
+    "PHM",
+    "KBH",
+    "NVR"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (driver)",
+     "yes": false,
+     "value": 0.0,
+     "distance": "30-year mortgage rate now 7.25: 3m no (flips at 7.03, -0.22 points); 6m no (flips at 6.49, -0.76 points); 12m no (flips at 6.15, -1.10 points)"
+    },
+    {
+     "name": "B company reports",
+     "yes": false,
+     "value": 0.266667,
+     "distance": "share of positive figures, needs 0.50: DHI 0.33, LEN 0.00, PHM 0.00, KBH 0.50, NVR 0.50; changes only with new filings"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.133333,
+     "distance": "members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it"
+    }
+   ]
+  },
+  {
+   "seat": "CRUISES",
+   "has_data": true,
+   "in": false,
+   "m12": -0.059662,
+   "m1": -0.077398,
+   "size": "out",
+   "forecast": -0.008595,
+   "rank": null,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "CCL",
+    "RCL",
+    "NCLH"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (driver)",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "WTI future now 80.64: 3m yes (flips at 90.42, +12.1%); 6m no (flips at 69.50, -13.8%); 12m no (flips at 57.42, -28.8%)"
+    },
+    {
+     "name": "B company reports",
+     "yes": false,
+     "value": 0.222222,
+     "distance": "share of positive figures, needs 0.50: CCL 0.00, RCL 0.67, NCLH 0.00; changes only with new filings"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.333333,
+     "distance": "members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it"
+    }
+   ]
+  },
+  {
+   "seat": "AUTOS",
+   "has_data": true,
+   "in": true,
+   "m12": -0.26073,
+   "m1": -0.045359,
+   "size": "full",
+   "forecast": -0.014236,
+   "rank": 6,
+   "ranked": 6,
+   "mult": 0.0,
+   "money": 0.0,
+   "members": [
+    "F",
+    "GM",
+    "BWA",
+    "APTV",
+    "GT"
+   ],
+   "held": {},
+   "votes": [
+    {
+     "name": "A own data (driver)",
+     "yes": true,
+     "value": 0.666667,
+     "distance": "gasoline future now 2.51: 3m yes (flips at 3.44, +37.2%); 6m yes (flips at 3.01, +20.3%); 12m no (flips at 1.71, -31.9%)"
+    },
+    {
+     "name": "B company reports",
+     "yes": true,
+     "value": 0.533333,
+     "distance": "share of positive figures, needs 0.50: F 0.67, GM 1.00, BWA 0.33, APTV 0.00, GT 0.67; changes only with new filings"
+    },
+    {
+     "name": "C price trend",
+     "yes": false,
+     "value": 0.2,
+     "distance": "members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it"
+    }
+   ]
+  }
+ ],
+ "book": {
+  "spy_month": 723.409973,
+  "spy_line": 733.307719,
+  "spy_above": false,
+  "size_factor": 1.0,
+  "size_rule": 1.25,
+  "chips_before_cap": 0.4,
+  "chips_cap": 0.45,
+  "chips_cut": false,
+  "chips": [
+   "AMD",
+   "AVGO",
+   "LRCX",
+   "MU",
+   "NVDA",
+   "STX"
+  ],
+  "parked": 0.538462,
+  "parking": [
+   "GLD",
+   "XLP",
+   "XLU"
+  ],
+  "stale": {}
+ }
+}

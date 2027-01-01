@@ -1,0 +1,145 @@
+Decision at the close of 2026-12-31 (previous: 2026-11-30). Trade at the next close. Paper only. Money of 10,000.
+Price series without a close on 2026-12-31 / old weekly inputs: none
+
+== BEST12, how the money is set ==
+Main paper book: 12 seats, a seat is in with 2 of 3 votes, 1/N each (N = seats with data), money 0-2x by the forecast rank,
+no halving, no size-up, no chip cap, the rest in GLD XLP XLU. BESTMODEL below is the old 13-seat book, kept for the record.
+Votes as locked on data to 31 December 2025. MU and builders (DHI) therefore differ from the lists further down (13-seat books):
+  MU: no Nanya revenue (acceleration -0.261, needs > +0.000; changes only with the next revenue release); no chip trend (all three needed: MU 680 vs 63 sessions ago 1097 (no, +61.3%); SOX 9340 vs 210-day line, flips near 10962 (no, +17.4%); SK hynix 1124000 vs 1776000 (no, +58.0%)); no M5 (4 models) (score -1.878, needs > 0 (trained on data to 31 December 2025))
+  DHI: no A own data (driver) (30-year mortgage rate now 7.25: 3m no (flips at 7.22, -0.03 points); 6m no (flips at 6.96, -0.29 points); 12m no (flips at 6.60, -0.65 points)); no B company reports (share of positive figures, needs 0.50: DHI 0.33, LEN 0.00, PHM 0.00, KBH 0.50, NVR 0.50; changes only with new filings); no C price trend (members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it)
+seat     state     12m      1m forecast     x   money
+AMD      IN      +117%   +0.6%   +0.097  2.00  16.67%
+AVGO     IN       +11%  +13.4%   +0.075  1.60  13.33%
+VLO      IN      +126%   +3.7%   +0.067  1.20  10.00%
+LRCX     IN        -0%  -16.7%   +0.059  0.80   6.67%
+NVDA     IN       -28%  -13.8%   +0.050  0.40   3.33%
+MU       out     +133%   -7.0%   +0.073  0.00   0.00%
+STX      out     +115%   +1.2%   +0.100  0.00   0.00%
+NFLX     out      -34%   +2.2%   +0.011  0.00   0.00%
+FCX      out      -13%   +0.3%   +0.042  0.00   0.00%
+DHI      out      -26%  -18.3%   -0.031  0.00   0.00%
+CRUISES  out       -6%   -7.7%   -0.001  0.00   0.00%
+AUTOS    IN       -26%   -4.5%   -0.014  0.00   0.00%
+forecast order (weakest to strongest) and gap to the next: AUTOS<NVDA 0.064, NVDA<LRCX 0.009, LRCX<VLO 0.008, VLO<AVGO 0.008, AVGO<AMD 0.022
+seats in 6 of 12, in shares 50.0%, parked 50.0%; chips and hardware 40.0% (no cap)
+holdings (of 10,000): AMD 16.67% 1667, GLD 16.67% 1667, XLP 16.67% 1667, XLU 16.67% 1667, AVGO 13.33% 1333, LRCX 6.67% 667, NVDA 3.33% 333, VLO 3.33% 333, MPC 3.33% 333, PSX 3.33% 333
+changed since 2026-11-30: AVGO +7.8, AMD +5.6, LRCX +3.9, GLD +2.8, XLP +2.8, XLU +2.8, MPC +0.6, PSX +0.6, VLO +0.6, NVDA -10.6, STX -16.7  | traded 27.2% of the money
+
+== HOLDINGS ==
+asset          BESTMODEL            TILT02            TILT13           SEATS13         ENGINE_50
+GLD      17.95%    1795   17.95%    1795   17.95%    1795   17.95%    1795   33.33%    3333
+XLP      17.95%    1795   17.95%    1795   17.95%    1795   17.95%    1795   33.33%    3333
+XLU      17.95%    1795   17.95%    1795   17.95%    1795   17.95%    1795   33.33%    3333
+AMD      15.38%    1538   15.38%    1538   11.54%    1154    7.69%     769    0.00%       0
+AVGO     12.31%    1231   12.31%    1231   10.00%    1000    7.69%     769    0.00%       0
+LRCX      9.23%     923    9.23%     923    8.46%     846    7.69%     769    0.00%       0
+NVDA      3.08%     308    3.08%     308    5.38%     538    7.69%     769    0.00%       0
+MPC       2.05%     205    2.05%     205    2.31%     231    0.00%       0    0.00%       0
+PSX       2.05%     205    2.05%     205    2.31%     231    0.00%       0    0.00%       0
+VLO       2.05%     205    2.05%     205    2.31%     231    7.69%     769    0.00%       0
+APTV      0.00%       0    0.00%       0    0.77%      77    0.00%       0    0.00%       0
+BWA       0.00%       0    0.00%       0    0.77%      77    2.56%     256    0.00%       0
+F         0.00%       0    0.00%       0    0.77%      77    2.56%     256    0.00%       0
+GM        0.00%       0    0.00%       0    0.77%      77    2.56%     256    0.00%       0
+GT        0.00%       0    0.00%       0    0.77%      77    0.00%       0    0.00%       0
+
+== BESTMODEL, how the money is set ==
+S&P 500 month close 723.41, 10-month line flips near 733.31 (+1.4%): below, no size-up
+chips and hardware before the cap 40.0% (cap 45%): not binding
+seat     state     12m      1m half?                        forecast     x   money
+AMD      IN      +117%   +0.6% full, half if -0.6%            +0.092  2.00  15.38%
+AVGO     IN       +11%  +13.4% full, half if -11.8%           +0.068  1.60  12.31%
+LRCX     IN        -0%  -16.7% full (12m below 0)             +0.065  1.20   9.23%
+VLO      IN      +126%   +3.7% full, half if -3.6%            +0.054  0.80   6.15%
+NVDA     IN       -28%  -13.8% full (12m below 0)             +0.053  0.40   3.08%
+MU       out     +133%   -7.0%                                +0.077  0.00   0.00%
+STX      out     +115%   +1.2%                                +0.099  0.00   0.00%
+TSLA     out      -14%   -8.1%                                +0.049  0.00   0.00%
+NFLX     out      -34%   +2.2%                                +0.000  0.00   0.00%
+FCX      out      -13%   +0.3%                                +0.038  0.00   0.00%
+DHI      out      -26%  -18.3%                                -0.030  0.00   0.00%
+CRUISES  out       -6%   -7.7%                                -0.009  0.00   0.00%
+AUTOS    IN       -26%   -4.5% full (12m below 0)             -0.014  0.00   0.00%
+forecast order (weakest to strongest) and gap to the next: AUTOS<NVDA 0.067, NVDA<VLO 0.001, VLO<LRCX 0.011, LRCX<AVGO 0.002, AVGO<AMD 0.024
+
+== WHAT CHANGED SINCE 2026-11-30 (previous decision as recomputed now) ==
+BESTMODEL: AMD +12.2, LRCX +2.8, AVGO +2.7, MPC +1.5, PSX +1.5, VLO +1.5, GLD +0.2, XLP +0.2, XLU +0.2, STX -9.6, NVDA -13.0  | traded 22.6% of the money
+TILT02: AMD +10.3, AVGO +4.6, GLD +2.6, XLP +2.6, XLU +2.6, MPC +1.2, PSX +1.2, VLO +1.2, LRCX -1.0, NVDA -9.7, STX -15.4  | traded 26.2% of the money
+TILT13: AMD +5.1, GLD +2.6, XLP +2.6, XLU +2.6, AVGO +2.3, MPC +0.6, PSX +0.6, VLO +0.6, LRCX -0.5, NVDA -4.9, STX -11.5  | traded 16.9% of the money
+SEATS13: GLD +5.1, XLP +5.1, XLU +5.1, CCL -2.6, NCLH -2.6, RCL -2.6, STX -7.7  | traded 15.4% of the money
+ENGINE_50: no change
+BESTMODEL/TILT seats: STX now out
+SEATS13 seats: STX now out, CRUISES now out
+ENGINE_50: MU state off (was off)
+
+== VOTES AND HOW FAR FROM SWITCHING (seat is in with 2 of 3) ==
+MU: out
+   no  Nanya revenue: acceleration -0.261, needs >= +0.069; changes only with the next revenue release
+   no  chip trend: all three needed: MU 680 vs 63 sessions ago 1097 (no, +61.3%); SOX 9340 vs 210-day line, flips near 10962 (no, +17.4%); SK hynix 1124000 vs 1776000 (no, +58.0%)
+   no  M5 (4 models): score -1.844, needs > 0 (live; live -1.844, frozen at 2025 -1.848)
+NVDA: IN
+   YES A own data (Taiwan revenue) 0.50: 3 of 6 forms true, 1 must turn false to switch off; changes only with the next monthly revenue (about the 10th)
+   YES B company reports 0.67: 2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-12-09)
+   no  C price trend 0.00: 0 of 3 forms true, 2 must turn true to switch on; price move that flips it: no price move within -60%..+80% flips it
+AMD: IN
+   YES A own data (Taiwan revenue) 0.67: 4 of 6 forms true, 2 must turn false to switch off; changes only with the next monthly revenue (about the 10th)
+   YES B company reports 0.67: 2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-11-04)
+   YES C price trend 0.67: 2 of 3 forms true, 1 must turn false to switch off; price move that flips it: -1.5%
+AVGO: IN
+   YES A own data (Taiwan revenue) 0.83: 5 of 6 forms true, 3 must turn false to switch off; changes only with the next monthly revenue (about the 10th)
+   YES B company reports 0.67: 2 of 3 forms true, 1 must turn false to switch off; changes only with a new filing (last filed 2026-12-16)
+   no  C price trend 0.33: 1 of 3 forms true, 1 must turn true to switch on; price move that flips it: no price move within -60%..+80% flips it
+LRCX: IN
+   YES A own data (Taiwan revenue) 0.50: 3 of 6 forms true, 1 must turn false to switch off; changes only with the next monthly revenue (about the 10th)
+   YES B company reports 1.00: 3 of 3 forms true, 2 must turn false to switch off; changes only with a new filing (last filed 2026-10-22)
+   no  C price trend 0.33: 1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +66.5%
+STX: out
+   no  A own data (Taiwan revenue) 0.33: 1 of 3 forms true, 1 must turn true to switch on; changes only with the next monthly revenue (about the 10th)
+   YES B company reports 1.00: 3 of 3 forms true, 2 must turn false to switch off; changes only with a new filing (last filed 2026-10-29)
+   no  C price trend 0.33: 1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +24.5%
+TSLA: out
+   no  A own data (Taiwan revenue) 0.33: 1 of 3 forms true, 1 must turn true to switch on; changes only with the next monthly revenue (about the 10th)
+   no  B company reports 0.33: 1 of 3 forms true, 1 must turn true to switch on; changes only with a new filing (last filed 2026-10-22)
+   YES C price trend 0.67: 2 of 3 forms true, 1 must turn false to switch off; price move that flips it: -1.5%
+NFLX: out
+   no  B company reports 0.33: 1 of 3 forms true, 1 must turn true to switch on; changes only with a new filing (last filed 2026-10-21)
+   no  C price trend 0.00: 0 of 3 forms true, 2 must turn true to switch on; price move that flips it: +24.0%
+   YES D market 0.67: 2 of 3 forms true, 1 must turn false to switch off (S&P 500 10m average, sector 10m average, VIX against its 12m average)
+FCX: out
+   no  A own data (driver) 0.33: copper future now 6.03: 3m yes (flips at 5.96, -1.1%); 6m no (flips at 6.30, +4.6%); 12m no (flips at 6.13, +1.8%)
+   YES B company reports 0.75: share of positive figures, needs 0.50: FCX 1.00, AA 0.50; changes only with new filings
+   no  C price trend 0.17: members' average, needs 0.50; same price move in all members that flips it: +49.5%
+   -- SEATS13 uses the single-share model: out
+      no  A own data 0.00: copper future now 6.03: 3m yes (flips at 5.96, -1.1%); 6m no (flips at 6.30, +4.6%); 12m no (flips at 6.13, +1.8%)
+      YES B company reports 1.00: 3 of 3 forms true, 2 must turn false to switch off
+      no  C price trend 0.33: 1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +12.0%
+VLO: IN
+   YES A own data (driver) 1.00: 3-2-1 crack spread now 31.01: 3m yes (flips at 36.39, +17.3%); 6m yes (flips at 54.78, +76.6%); 12m yes (flips at 48.21, +55.5%)
+   YES B company reports 0.78: share of positive figures, needs 0.50: VLO 0.67, MPC 1.00, PSX 0.67; changes only with new filings
+   YES C price trend 0.67: members' average, needs 0.50; same price move in all members that flips it: -18.0%
+   -- SEATS13 uses the single-share model: IN
+      YES A own data 1.00: 3-2-1 crack spread now 31.01: 3m yes (flips at 36.39, +17.3%); 6m yes (flips at 54.78, +76.6%); 12m yes (flips at 48.21, +55.5%)
+      YES B company reports 0.67: 2 of 3 forms true, 1 must turn false to switch off
+      YES C price trend 0.67: 2 of 3 forms true, 1 must turn false to switch off; price move that flips it: -18.5%
+DHI: out
+   no  A own data (driver) 0.00: 30-year mortgage rate now 7.25: 3m no (flips at 7.03, -0.22 points); 6m no (flips at 6.49, -0.76 points); 12m no (flips at 6.15, -1.10 points)
+   no  B company reports 0.27: share of positive figures, needs 0.50: DHI 0.33, LEN 0.00, PHM 0.00, KBH 0.50, NVR 0.50; changes only with new filings
+   no  C price trend 0.13: members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it
+   -- SEATS13 uses the single-share model: out
+      no  A own data 0.00: 30-year mortgage rate now 7.25: 3m no (flips at 7.03, -0.22 points); 6m no (flips at 6.49, -0.76 points); 12m no (flips at 6.15, -1.10 points)
+      no  B company reports 0.33: 1 of 3 forms true, 1 must turn true to switch on
+      no  C price trend 0.33: 1 of 3 forms true, 1 must turn true to switch on; price move that flips it: +17.5%
+CRUISES: out
+   no  A own data (driver) 0.33: WTI future now 80.64: 3m yes (flips at 90.42, +12.1%); 6m no (flips at 69.50, -13.8%); 12m no (flips at 57.42, -28.8%)
+   no  B company reports 0.22: share of positive figures, needs 0.50: CCL 0.00, RCL 0.67, NCLH 0.00; changes only with new filings
+   no  C price trend 0.33: members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it
+   -- SEATS13 uses the single-share model: out
+      no  driver, 2 of 3 forms 0.33: WTI future now 80.64: 3m yes (flips at 90.42, +12.1%); 6m no (flips at 69.50, -13.8%); 12m no (flips at 57.42, -28.8%)
+AUTOS: IN
+   YES A own data (driver) 0.67: gasoline future now 2.51: 3m yes (flips at 3.44, +37.2%); 6m yes (flips at 3.01, +20.3%); 12m no (flips at 1.71, -31.9%)
+   YES B company reports 0.53: share of positive figures, needs 0.50: F 0.67, GM 1.00, BWA 0.33, APTV 0.00, GT 0.67; changes only with new filings
+   no  C price trend 0.20: members' average, needs 0.50; same price move in all members that flips it: no price move within -60%..+80% flips it
+   -- SEATS13 uses the single-share model: IN
+      YES driver, 2 of 3 forms 0.67: gasoline future now 2.51: 3m yes (flips at 3.44, +37.2%); 6m yes (flips at 3.01, +20.3%); 12m no (flips at 1.71, -31.9%)
+
+Price distances assume only this month's last close moves. Not investment advice.
